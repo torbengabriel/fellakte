@@ -1,11 +1,10 @@
+using Fellakte.Application.Common;
 using Fellakte.Domain.Pets;
 
 namespace Fellakte.Application.Pets;
 
 public sealed class PetService(IPetRepository repository, TimeProvider clock) : IPetService
 {
-    private DateOnly Today => DateOnly.FromDateTime(clock.GetUtcNow().UtcDateTime);
-
     public Task<IReadOnlyList<Pet>> ListAsync(CancellationToken cancellationToken) =>
         repository.ListAsync(cancellationToken);
 
@@ -14,7 +13,7 @@ public sealed class PetService(IPetRepository repository, TimeProvider clock) : 
 
     public async Task<Pet> CreateAsync(PetDetails details, CancellationToken cancellationToken)
     {
-        var pet = Pet.Create(details, Today);
+        var pet = Pet.Create(details, clock.GetToday());
         await repository.AddAsync(pet, cancellationToken);
         return pet;
     }
@@ -27,7 +26,7 @@ public sealed class PetService(IPetRepository repository, TimeProvider clock) : 
             return null;
         }
 
-        pet.Update(details, Today);
+        pet.Update(details, clock.GetToday());
         await repository.UpdateAsync(pet, cancellationToken);
         return pet;
     }

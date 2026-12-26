@@ -61,6 +61,11 @@ public sealed class Medication
         EndsOn = normalized.EndsOn;
     }
 
+    public bool IsDueOn(DateOnly date) =>
+        date >= StartsOn
+        && (EndsOn is null || date <= EndsOn)
+        && (date.DayNumber - StartsOn.DayNumber) % IntervalDays == 0;
+
     private static MedicationDetails Normalize(MedicationDetails details) => details with
     {
         Name = details.Name.TrimToNull(),

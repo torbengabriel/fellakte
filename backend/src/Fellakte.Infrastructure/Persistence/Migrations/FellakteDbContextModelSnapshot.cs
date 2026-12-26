@@ -80,6 +80,38 @@ namespace Fellakte.Infrastructure.Persistence.Migrations
                     b.ToTable("medications", (string)null);
                 });
 
+            modelBuilder.Entity("Fellakte.Domain.Medications.MedicationIntake", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date")
+                        .HasColumnName("date");
+
+                    b.Property<DateTimeOffset>("GivenAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("given_at");
+
+                    b.Property<Guid>("MedicationId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("medication_id");
+
+                    b.Property<TimeOnly?>("Time")
+                        .HasColumnType("time without time zone")
+                        .HasColumnName("time");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MedicationId", "Date", "Time")
+                        .IsUnique();
+
+                    NpgsqlIndexBuilderExtensions.AreNullsDistinct(b.HasIndex("MedicationId", "Date", "Time"), false);
+
+                    b.ToTable("medication_intakes", (string)null);
+                });
+
             modelBuilder.Entity("Fellakte.Domain.Pets.Pet", b =>
                 {
                     b.Property<Guid>("Id")
@@ -164,6 +196,15 @@ namespace Fellakte.Infrastructure.Persistence.Migrations
                     b.HasOne("Fellakte.Domain.Pets.Pet", null)
                         .WithMany()
                         .HasForeignKey("PetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Fellakte.Domain.Medications.MedicationIntake", b =>
+                {
+                    b.HasOne("Fellakte.Domain.Medications.Medication", null)
+                        .WithMany()
+                        .HasForeignKey("MedicationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
