@@ -36,7 +36,8 @@ If port 8080 or 5432 is already in use, copy `.env.example` to `.env` and change
 | PUT    | `/api/pets/{id}` | Update a pet  |
 | DELETE | `/api/pets/{id}` | Delete a pet  |
 
-The vaccination record of a pet works the same way under `/api/pets/{petId}/vaccinations`.
+The vaccination record and the medication plan of a pet work the same way under
+`/api/pets/{petId}/vaccinations` and `/api/pets/{petId}/medications`.
 
 ```sh
 curl http://localhost:8080/api/pets \
@@ -49,6 +50,26 @@ curl http://localhost:8080/api/pets \
 
 **Vaccinations:** `vaccine` and `vaccinatedOn` are required, `validUntil`, `veterinarian` and
 `batchNumber` are optional.
+
+**Medications:** everything is required except `times` and `endsOn`. For example, a quarter tablet
+every four days at 8 am:
+
+```json
+{
+  "name": "Example",
+  "form": "tablet",
+  "doseAmount": 0.25,
+  "doseUnit": "piece",
+  "intervalDays": 4,
+  "times": ["08:00"],
+  "startsOn": "2026-06-15"
+}
+```
+
+- `form`: `tablet`, `capsule`, `drops`, `liquid`, `powder`, `paste`, `ointment`, `spray`, `spotOn`,
+  `injection`, `other`
+- `doseUnit`: `piece`, `drop`, `milliliter`, `milligram`, `gram`, `application`
+- `intervalDays`: 1 is daily, 2 is every other day, and so on, counted from `startsOn`
 
 Errors are returned as [problem details](https://www.rfc-editor.org/rfc/rfc9457).
 
@@ -81,6 +102,6 @@ database (`fellakte_tests`), which is separate from your own data and recreated 
 - [x] Manage pets
 - [x] Store pets in PostgreSQL, automated tests
 - [x] Vaccination record
-- [ ] Medication plan
+- [x] Medication plan
 - [ ] Reminders: due vaccinations and today's medication
 - [ ] Flutter app
