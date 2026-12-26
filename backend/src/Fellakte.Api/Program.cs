@@ -41,10 +41,24 @@ builder.Services.AddScoped<IReminderService, ReminderService>();
 builder.Services.AddScoped<IWeatherService, WeatherService>();
 builder.Services.AddInfrastructure();
 
+if (builder.Environment.IsDevelopment())
+{
+    // "flutter run -d chrome" serves the app from a random port on this computer.
+    builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
+        .SetIsOriginAllowed(origin => new Uri(origin).IsLoopback)
+        .AllowAnyHeader()
+        .AllowAnyMethod()));
+}
+
 var app = builder.Build();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseCors();
+}
 
 app.MapHealthChecks("/health");
 app.MapPetEndpoints();

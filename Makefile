@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help up down logs ps db-shell clean build test migration
+.PHONY: help up down logs ps db-shell clean build test migration app app-test
 
 help: ## Show available commands
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -32,3 +32,9 @@ migration: ## Create a migration, e.g. make migration name=AddVaccinations (need
 	cd backend && dotnet tool restore && dotnet ef migrations add $(name) \
 		--project src/Fellakte.Infrastructure --startup-project src/Fellakte.Api \
 		--output-dir Persistence/Migrations
+
+app: ## Run the app in Chrome (needs Flutter, start the backend with "make up" first)
+	cd app && flutter run -d chrome --no-web-resources-cdn
+
+app-test: ## Check and test the app (needs Flutter)
+	cd app && flutter analyze && flutter test

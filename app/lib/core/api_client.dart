@@ -1,0 +1,69 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
+
+/// Set with `--dart-define=API_URL=...`, e.g. to test on a real phone.
+const _configuredUrl = String.fromEnvironment('API_URL');
+
+/// The Android emulator reaches the computer it runs on at 10.0.2.2.
+String get _defaultUrl =>
+    !kIsWeb && defaultTargetPlatform == TargetPlatform.android
+    ? 'http://10.0.2.2:8080'
+    : 'http://localhost:8080';
+
+final apiClientProvider = Provider<ApiClient>((ref) {
+  final client = http.Client();
+  ref.onDispose(client.close);
+  return ApiClient(
+    client,
+    Uri.parse(_configuredUrl.isEmpty ? _defaultUrl : _configuredUrl),
+  );
+});
+
+/// The server answered, but not with success.
+class ApiException implements Exception {
+  const ApiException(this.statusCode);
+
+  final int statusCode;
+
+  @override
+  String toString() => 'ApiException: status $statusCode';
+}
+
+/// Sends JSON requests to the backend.
+class ApiClient {
+  const ApiClient(this._client, this._baseUrl);
+
+  static const _timeout = Duration(seconds: 10);
+  static const _jsonHeaders = {'Content-Type': 'application/json'};
+
+  final http.Client _client;
+  final Uri _baseUrl;
+
+  Future<Object?> get(String path) => _send(_client.get(_resolve(path)));
+
+  Future<void> post(String path, Object body) => _send(
+    _client.post(_resolve(path), headers: _jsonHeaders, body: jsonEncode(body)),
+  );
+
+  Future<void> put(String path, Object body) => _send(
+    _client.put(_resolve(path), headers: _jsonHeaders, body: jsonEncode(body)),
+  );
+
+  Future<void> delete(String path) => _send(_client.delete(_resolve(path)));
+
+  Uri _resolve(String path) => _baseUrl.resolve(path);
+
+  Future<Object?> _send(Future<http.Response> request) async {
+    final response = await request.timeout(_timeout);
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw ApiException(response.statusCode);
+    }
+    if (response.bodyBytes.isEmpty) {
+      return null;
+    }
+    return jsonDecode(utf8.decode(response.bodyBytes));
+  }
+}

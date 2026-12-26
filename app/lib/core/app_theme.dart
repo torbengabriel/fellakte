@@ -1,0 +1,65 @@
+import 'package:material_ui/material_ui.dart';
+
+abstract final class AppColors {
+  static const primary = Color(0xFFE53935);
+  static const primaryLight = Color(0xFFFFEAEA);
+  static const background = Color(0xFFFFFFFF);
+  static const surface = Color(0xFFF6F7F8);
+  static const text = Color(0xFF1F2328);
+  static const textMuted = Color(0xFF5B626B);
+}
+
+ThemeData buildAppTheme() {
+  final colors = ColorScheme.fromSeed(
+    seedColor: AppColors.primary,
+    primary: AppColors.primary,
+    primaryContainer: AppColors.primaryLight,
+    onPrimaryContainer: AppColors.text,
+    secondaryContainer: AppColors.primaryLight,
+    onSecondaryContainer: AppColors.text,
+    surface: AppColors.background,
+    onSurface: AppColors.text,
+    onSurfaceVariant: AppColors.textMuted,
+    // Dialogs and the date picker.
+    surfaceContainerHigh: AppColors.background,
+  );
+  final radius = BorderRadius.circular(16);
+
+  return ThemeData(
+    colorScheme: colors,
+    fontFamily: 'Inter',
+    // Inter is drawn for its own spacing, unlike the Material default font.
+    typography: Typography.material2021(
+      englishLike: Typography.englishLike2021.apply(letterSpacingFactor: 0),
+    ),
+    scaffoldBackgroundColor: AppColors.background,
+    appBarTheme: const AppBarTheme(
+      backgroundColor: AppColors.background,
+      scrolledUnderElevation: 0,
+      centerTitle: false,
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: AppColors.surface,
+      border: OutlineInputBorder(
+        borderRadius: radius,
+        borderSide: BorderSide.none,
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: radius,
+        borderSide: const BorderSide(color: AppColors.primary, width: 2),
+      ),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        minimumSize: const Size.fromHeight(56),
+        shape: RoundedRectangleBorder(borderRadius: radius),
+        textStyle: const TextStyle(
+          fontFamily: 'Inter',
+          fontSize: 17,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    ),
+  );
+}
