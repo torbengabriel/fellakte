@@ -47,51 +47,40 @@ public sealed class Pet
 
     private static PetDetails Normalize(PetDetails details) => details with
     {
-        Name = TrimToNull(details.Name),
-        Breed = TrimToNull(details.Breed),
+        Name = details.Name.TrimToNull(),
+        Breed = details.Breed.TrimToNull(),
         // Chip numbers are often printed in groups, e.g. "276 0981 0123 4567".
-        ChipNumber = TrimToNull(details.ChipNumber?.Replace(" ", string.Empty)),
+        ChipNumber = details.ChipNumber?.Replace(" ", string.Empty).TrimToNull(),
     };
 
     private static void Validate(PetDetails details, DateOnly today)
     {
-        var errors = new Dictionary<string, string[]>();
+        var errors = new ValidationErrors();
 
         if (details.Name is null)
         {
-            errors["name"] = ["Name is required."];
+            errors.Add("name", "Name is required.");
         }
-        else if (details.Name.Length > MaxNameLength)
-        {
-            errors["name"] = [$"Name must not exceed {MaxNameLength} characters."];
-        }
+
+        errors.AddIfTooLong("name", "Name", details.Name, MaxNameLength);
 
         if (!Enum.IsDefined(details.Species))
         {
-            errors["species"] = ["Species is required."];
+            errors.Add("species", "Species is required.");
         }
 
-        if (details.Breed?.Length > MaxBreedLength)
-        {
-            errors["breed"] = [$"Breed must not exceed {MaxBreedLength} characters."];
-        }
+        errors.AddIfTooLong("breed", "Breed", details.Breed, MaxBreedLength);
 
         if (details.DateOfBirth > today)
         {
-            errors["dateOfBirth"] = ["Date of birth must not be in the future."];
+            errors.Add("dateOfBirth", "Date of birth must not be in the future.");
         }
 
         if (details.ChipNumber is { } chip && (chip.Length != ChipNumberLength || !chip.All(char.IsAsciiDigit)))
         {
-            errors["chipNumber"] = [$"Chip number must have exactly {ChipNumberLength} digits."];
+            errors.Add("chipNumber", $"Chip number must have exactly {ChipNumberLength} digits.");
         }
 
-        if (errors.Count > 0)
-        {
-            throw new ValidationException(errors);
-        }
+        errors.ThrowIfAny();
     }
-
-    private static string? TrimToNull(string? value) =>
-        string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 }

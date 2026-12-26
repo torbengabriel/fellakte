@@ -1,6 +1,8 @@
 using Fellakte.Application.Pets;
+using Fellakte.Application.Vaccinations;
 using Fellakte.Infrastructure.Persistence;
 using Fellakte.Infrastructure.Pets;
+using Fellakte.Infrastructure.Vaccinations;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -20,6 +22,7 @@ public static class DependencyInjection
 
         services.AddHealthChecks().AddDbContextCheck<FellakteDbContext>("database");
         services.AddScoped<IPetRepository, PetRepository>();
+        services.AddScoped<IVaccinationRepository, VaccinationRepository>();
 
         return services;
     }
