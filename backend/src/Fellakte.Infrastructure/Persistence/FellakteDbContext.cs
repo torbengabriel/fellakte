@@ -1,4 +1,6 @@
+using Fellakte.Domain.Medications;
 using Fellakte.Domain.Pets;
+using Fellakte.Domain.Vaccinations;
 using Microsoft.EntityFrameworkCore;
 
 namespace Fellakte.Infrastructure.Persistence;
@@ -6,6 +8,8 @@ namespace Fellakte.Infrastructure.Persistence;
 public sealed class FellakteDbContext(DbContextOptions<FellakteDbContext> options) : DbContext(options)
 {
     public DbSet<Pet> Pets => Set<Pet>();
+    public DbSet<Medication> Medications => Set<Medication>();
+    public DbSet<Vaccination> Vaccinations => Set<Vaccination>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder) =>
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(FellakteDbContext).Assembly);
