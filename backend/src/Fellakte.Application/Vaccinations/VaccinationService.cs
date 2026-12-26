@@ -1,3 +1,4 @@
+using Fellakte.Application.Common;
 using Fellakte.Application.Pets;
 using Fellakte.Domain.Vaccinations;
 
@@ -6,8 +7,6 @@ namespace Fellakte.Application.Vaccinations;
 public sealed class VaccinationService(
     IVaccinationRepository vaccinations, IPetRepository pets, TimeProvider clock) : IVaccinationService
 {
-    private DateOnly Today => DateOnly.FromDateTime(clock.GetUtcNow().UtcDateTime);
-
     public async Task<IReadOnlyList<Vaccination>?> ListAsync(Guid petId, CancellationToken cancellationToken) =>
         await PetExistsAsync(petId, cancellationToken)
             ? await vaccinations.ListAsync(petId, cancellationToken)
@@ -24,7 +23,7 @@ public sealed class VaccinationService(
             return null;
         }
 
-        var vaccination = Vaccination.Create(petId, details, Today);
+        var vaccination = Vaccination.Create(petId, details, clock.GetToday());
         await vaccinations.AddAsync(vaccination, cancellationToken);
         return vaccination;
     }
@@ -38,7 +37,7 @@ public sealed class VaccinationService(
             return null;
         }
 
-        vaccination.Update(details, Today);
+        vaccination.Update(details, clock.GetToday());
         await vaccinations.UpdateAsync(vaccination, cancellationToken);
         return vaccination;
     }

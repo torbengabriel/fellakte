@@ -117,15 +117,8 @@ public class VaccinationApiTests(ApiFactory factory)
         Assert.Equal(["vaccine", "validUntil"], errors.Select(error => error.Key));
     }
 
-    private Task<Uri> CreatePetAsync() => CreateAsync("/api/pets", new { name = "Peppy", species = "dog" });
+    private Task<Uri> CreatePetAsync() => _client.CreateAsync("/api/pets", new { name = "Peppy", species = "dog" });
 
     private Task<Uri> CreateVaccinationAsync(Uri pet, string vaccine, string vaccinatedOn) =>
-        CreateAsync($"{pet}/vaccinations", new { vaccine, vaccinatedOn });
-
-    private async Task<Uri> CreateAsync(string url, object body)
-    {
-        var response = await _client.PostAsJsonAsync(url, body, Token);
-        response.EnsureSuccessStatusCode();
-        return response.Headers.Location!;
-    }
+        _client.CreateAsync($"{pet}/vaccinations", new { vaccine, vaccinatedOn });
 }

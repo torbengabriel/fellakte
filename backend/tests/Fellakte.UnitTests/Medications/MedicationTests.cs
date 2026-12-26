@@ -28,6 +28,31 @@ public class MedicationTests
         Assert.Equal(Start.AddDays(28), medication.EndsOn);
     }
 
+    [Theory]
+    [InlineData(-4, false)]
+    [InlineData(0, true)]
+    [InlineData(1, false)]
+    [InlineData(3, false)]
+    [InlineData(4, true)]
+    [InlineData(8, true)]
+    [InlineData(28, true)]
+    [InlineData(32, false)]
+    public void Is_due_every_four_days_from_start_to_end(int daysAfterStart, bool expected)
+    {
+        var medication = Medication.Create(PetId, QuarterTabletEveryFourDays);
+
+        Assert.Equal(expected, medication.IsDueOn(Start.AddDays(daysAfterStart)));
+    }
+
+    [Fact]
+    public void Daily_medication_without_end_is_always_due()
+    {
+        var medication = Medication.Create(
+            PetId, QuarterTabletEveryFourDays with { IntervalDays = 1, EndsOn = null });
+
+        Assert.All(Enumerable.Range(0, 400), day => Assert.True(medication.IsDueOn(Start.AddDays(day))));
+    }
+
     [Fact]
     public void Times_and_end_are_optional()
     {

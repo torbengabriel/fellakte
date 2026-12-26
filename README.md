@@ -39,6 +39,17 @@ If port 8080 or 5432 is already in use, copy `.env.example` to `.env` and change
 The vaccination record and the medication plan of a pet work the same way under
 `/api/pets/{petId}/vaccinations` and `/api/pets/{petId}/medications`.
 
+`GET /api/reminders` returns what matters today, for all pets: the doses that are due, and
+vaccinations that have expired or expire within 30 days. A booster replaces older vaccinations with
+the same vaccine.
+
+To mark a dose as given, `PUT` to `/api/pets/{petId}/medications/{id}/intakes/2026-06-15?time=08:00`.
+`DELETE` undoes it. Leave out `time` if the plan has no times.
+
+`GET /api/weather?latitude=50.94&longitude=6.96` returns the current weather and when it will rain or
+snow within the next 24 hours, for the next walk. The feature is optional: without this call, no
+location leaves the app. Coordinates are rounded to about one kilometer.
+
 ```sh
 curl http://localhost:8080/api/pets \
   -H "Content-Type: application/json" \
@@ -85,7 +96,8 @@ Api ──────────────► Application ──► Domain
 - **Infrastructure:** implementations of those interfaces
 - **Api:** HTTP endpoints and dependency injection
 
-Database migrations are applied when the API starts.
+Database migrations are applied when the API starts. "Today" is the day in the time zone set by
+`TimeZone` in `appsettings.json` (default: `Europe/Berlin`).
 
 ## Tests
 
@@ -103,5 +115,11 @@ database (`fellakte_tests`), which is separate from your own data and recreated 
 - [x] Store pets in PostgreSQL, automated tests
 - [x] Vaccination record
 - [x] Medication plan
-- [ ] Reminders: due vaccinations and today's medication
+- [x] Reminders: due vaccinations and today's medication
+- [x] Weather for walks
 - [ ] Flutter app
+
+## Credits
+
+Weather data by [Open-Meteo.com](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+The free service is for non-commercial use.
