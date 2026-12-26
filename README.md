@@ -9,7 +9,7 @@ A digital health record for your pets. "Fellakte" is German for "fur file".
 - **Backend:** .NET 10, ASP.NET Core Minimal APIs, Entity Framework Core
 - **Database:** PostgreSQL 17
 - **Tests:** xUnit
-- **App:** Flutter (planned)
+- **App:** Flutter, Riverpod
 - **Tooling:** Docker Compose, Make
 
 ## Getting started
@@ -20,6 +20,15 @@ You need Docker with Compose v2, and Make.
 make up
 curl http://localhost:8080/health   # Healthy
 ```
+
+Then start the app in the browser. This needs [Flutter](https://docs.flutter.dev/install) 3.50 or later:
+
+```sh
+make app
+```
+
+For a phone or simulator, run `flutter run` in the `app` folder. A real phone cannot reach `localhost`,
+so pass the address of your computer: `flutter run --dart-define=API_URL=http://192.168.0.10:8080`.
 
 Run `make` to list all commands. No Make? `docker compose up --build` works too.
 
@@ -108,6 +117,8 @@ make test
 Unit tests cover the rules of the domain. Integration tests call the real API with a real PostgreSQL
 database (`fellakte_tests`), which is separate from your own data and recreated on every run.
 
+`make app-test` checks and tests the app.
+
 ## Roadmap
 
 - [x] Project skeleton: API, PostgreSQL, Docker Compose, Makefile
@@ -117,9 +128,13 @@ database (`fellakte_tests`), which is separate from your own data and recreated 
 - [x] Medication plan
 - [x] Reminders: due vaccinations and today's medication
 - [x] Weather for walks
-- [ ] Flutter app
+- [x] App: manage pets
+- [ ] App: vaccinations, medications, reminders
+- [ ] App: weather
 
 ## Credits
 
 Weather data by [Open-Meteo.com](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 The free service is for non-commercial use.
+
+The app uses the font [Inter](https://rsms.me/inter/) ([SIL Open Font License](app/assets/fonts/OFL.txt)).
