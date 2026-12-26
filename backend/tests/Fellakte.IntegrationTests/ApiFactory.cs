@@ -1,7 +1,9 @@
 using Fellakte.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 // One API and one database for all test classes, because they run in parallel.
 [assembly: AssemblyFixture(typeof(Fellakte.IntegrationTests.ApiFactory))]
@@ -26,6 +28,9 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         StartServer();
     }
 
-    protected override void ConfigureWebHost(IWebHostBuilder builder) =>
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
         builder.UseSetting("ConnectionStrings:Default", ConnectionString);
+        builder.ConfigureTestServices(services => services.AddSingleton<TimeProvider, FixedClock>());
+    }
 }

@@ -132,15 +132,8 @@ public class MedicationApiTests(ApiFactory factory)
     private static object Medication(string name) =>
         new { name, form = "tablet", doseAmount = 1, doseUnit = "piece", intervalDays = 1, startsOn = "2026-06-15" };
 
-    private Task<Uri> CreatePetAsync() => CreateAsync("/api/pets", new { name = "Peppy", species = "dog" });
+    private Task<Uri> CreatePetAsync() => _client.CreateAsync("/api/pets", new { name = "Peppy", species = "dog" });
 
     private Task<Uri> CreateMedicationAsync(Uri pet, string name) =>
-        CreateAsync($"{pet}/medications", Medication(name));
-
-    private async Task<Uri> CreateAsync(string url, object body)
-    {
-        var response = await _client.PostAsJsonAsync(url, body, Token);
-        response.EnsureSuccessStatusCode();
-        return response.Headers.Location!;
-    }
+        _client.CreateAsync($"{pet}/medications", Medication(name));
 }

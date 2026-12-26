@@ -9,6 +9,7 @@ public sealed class FellakteDbContext(DbContextOptions<FellakteDbContext> option
 {
     public DbSet<Pet> Pets => Set<Pet>();
     public DbSet<Medication> Medications => Set<Medication>();
+    public DbSet<MedicationIntake> MedicationIntakes => Set<MedicationIntake>();
     public DbSet<Vaccination> Vaccinations => Set<Vaccination>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder) =>
