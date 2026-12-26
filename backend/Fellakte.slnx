@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Fellakte.Api/Fellakte.Api.csproj" />
+    <Project Path="src/Fellakte.Application/Fellakte.Application.csproj" />
+    <Project Path="src/Fellakte.Domain/Fellakte.Domain.csproj" />
+    <Project Path="src/Fellakte.Infrastructure/Fellakte.Infrastructure.csproj" />
+  </Folder>
+</Solution>

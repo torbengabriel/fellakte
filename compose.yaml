@@ -1,0 +1,32 @@
+name: fellakte
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-fellakte}
+      POSTGRES_USER: ${POSTGRES_USER:-fellakte}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fellakte}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: ./backend
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: Host=db;Database=${POSTGRES_DB:-fellakte};Username=${POSTGRES_USER:-fellakte};Password=${POSTGRES_PASSWORD:-fellakte}
+    ports:
+      - "${API_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="../Fellakte.Application/Fellakte.Application.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,17 @@
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+
+# IDEs
+.vs/
+.idea/
+.vscode/
+
+# Local configuration
+.env
+
+# OS
+.DS_Store
+Thumbs.db

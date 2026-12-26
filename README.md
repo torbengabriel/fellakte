@@ -1,0 +1,70 @@
+# Fellakte
+
+A digital health record for your pets. "Fellakte" is German for "fur file".
+
+> Work in progress: features are added step by step, see the roadmap below.
+
+## Tech stack
+
+- **Backend:** .NET 10, ASP.NET Core Minimal APIs
+- **Database:** PostgreSQL 17
+- **App:** Flutter (planned)
+- **Tooling:** Docker Compose, Make
+
+## Getting started
+
+You need Docker with Compose v2, and Make.
+
+```sh
+make up
+curl http://localhost:8080/health   # Healthy
+```
+
+Run `make` to list all commands. No Make? `docker compose up --build` works too.
+
+If port 8080 or 5432 is already in use, copy `.env.example` to `.env` and change
+`API_PORT` or `DB_PORT`.
+
+## API
+
+| Method | Path             | Description   |
+| ------ | ---------------- | ------------- |
+| GET    | `/api/pets`      | List all pets |
+| GET    | `/api/pets/{id}` | Get one pet   |
+| POST   | `/api/pets`      | Create a pet  |
+| PUT    | `/api/pets/{id}` | Update a pet  |
+| DELETE | `/api/pets/{id}` | Delete a pet  |
+
+```sh
+curl http://localhost:8080/api/pets \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Peppy", "species": "dog", "breed": "Dackel", "dateOfBirth": "2021-05-14"}'
+```
+
+`name` and `species` are required. Species: `dog`, `cat`, `bird`, `reptile`, `horse`, `goat`,
+`smallMammal`, `fish`, `exotic`, `other`. Errors are returned as
+[problem details](https://www.rfc-editor.org/rfc/rfc9457).
+
+## Architecture
+
+```
+Api ──────────────► Application ──► Domain
+ └► Infrastructure ──────▲
+```
+
+- **Domain:** entities and their rules, no dependencies
+- **Application:** use cases, and the interfaces they need (e.g. `IPetRepository`)
+- **Infrastructure:** implementations of those interfaces
+- **Api:** HTTP endpoints and dependency injection
+
+Pets are currently kept in memory and are lost on restart. PostgreSQL is next.
+
+## Roadmap
+
+- [x] Project skeleton: API, PostgreSQL, Docker Compose, Makefile
+- [x] Manage pets
+- [ ] Store pets in PostgreSQL, automated tests
+- [ ] Vaccination record
+- [ ] Medication plan
+- [ ] Reminders: due vaccinations and today's medication
+- [ ] Flutter app
