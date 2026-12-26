@@ -10,7 +10,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="../../src/Fellakte.Domain/Fellakte.Domain.csproj" />
+    <ProjectReference Include="../../src/Fellakte.Application/Fellakte.Application.csproj" />
   </ItemGroup>
 
   <ItemGroup>

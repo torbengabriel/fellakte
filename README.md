@@ -46,6 +46,10 @@ the same vaccine.
 To mark a dose as given, `PUT` to `/api/pets/{petId}/medications/{id}/intakes/2026-06-15?time=08:00`.
 `DELETE` undoes it. Leave out `time` if the plan has no times.
 
+`GET /api/weather?latitude=50.94&longitude=6.96` returns the current weather and when it will rain or
+snow within the next 24 hours, for the next walk. The feature is optional: without this call, no
+location leaves the app. Coordinates are rounded to about one kilometer.
+
 ```sh
 curl http://localhost:8080/api/pets \
   -H "Content-Type: application/json" \
@@ -112,4 +116,10 @@ database (`fellakte_tests`), which is separate from your own data and recreated 
 - [x] Vaccination record
 - [x] Medication plan
 - [x] Reminders: due vaccinations and today's medication
+- [x] Weather for walks
 - [ ] Flutter app
+
+## Credits
+
+Weather data by [Open-Meteo.com](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+The free service is for non-commercial use.

@@ -2,12 +2,15 @@ using Fellakte.Application.Medications;
 using Fellakte.Application.Pets;
 using Fellakte.Application.Reminders;
 using Fellakte.Application.Vaccinations;
+using Fellakte.Application.Weather;
 using Fellakte.Infrastructure.Medications;
 using Fellakte.Infrastructure.Persistence;
 using Fellakte.Infrastructure.Pets;
 using Fellakte.Infrastructure.Reminders;
 using Fellakte.Infrastructure.Vaccinations;
+using Fellakte.Infrastructure.Weather;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -15,7 +18,10 @@ namespace Fellakte.Infrastructure;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddInfrastructure(this IServiceCollection services)
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services) =>
+        services.AddDatabase().AddWeather();
+
+    private static IServiceCollection AddDatabase(this IServiceCollection services)
     {
         services.AddDbContext<FellakteDbContext>((provider, options) =>
         {
@@ -30,6 +36,21 @@ public static class DependencyInjection
         services.AddScoped<IMedicationRepository, MedicationRepository>();
         services.AddScoped<IMedicationIntakeRepository, MedicationIntakeRepository>();
         services.AddScoped<IReminderReader, ReminderReader>();
+
+        return services;
+    }
+
+    private static IServiceCollection AddWeather(this IServiceCollection services)
+    {
+        services.AddMemoryCache();
+        services.AddHttpClient<OpenMeteoWeatherProvider>(http =>
+        {
+            http.BaseAddress = new Uri("https://api.open-meteo.com/");
+            http.Timeout = TimeSpan.FromSeconds(5);
+        });
+        services.AddTransient<IWeatherProvider>(provider => new CachingWeatherProvider(
+            provider.GetRequiredService<OpenMeteoWeatherProvider>(),
+            provider.GetRequiredService<IMemoryCache>()));
 
         return services;
     }

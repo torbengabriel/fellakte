@@ -7,16 +7,19 @@ using Fellakte.Api.Pets;
 using Fellakte.Api.Reminders;
 using Fellakte.Api.Time;
 using Fellakte.Api.Vaccinations;
+using Fellakte.Api.Weather;
 using Fellakte.Application.Medications;
 using Fellakte.Application.Pets;
 using Fellakte.Application.Reminders;
 using Fellakte.Application.Vaccinations;
+using Fellakte.Application.Weather;
 using Fellakte.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ValidationExceptionHandler>();
+builder.Services.AddExceptionHandler<WeatherUnavailableExceptionHandler>();
 
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
@@ -35,6 +38,7 @@ builder.Services.AddScoped<IVaccinationService, VaccinationService>();
 builder.Services.AddScoped<IMedicationService, MedicationService>();
 builder.Services.AddScoped<IMedicationIntakeService, MedicationIntakeService>();
 builder.Services.AddScoped<IReminderService, ReminderService>();
+builder.Services.AddScoped<IWeatherService, WeatherService>();
 builder.Services.AddInfrastructure();
 
 var app = builder.Build();
@@ -48,6 +52,7 @@ app.MapVaccinationEndpoints();
 app.MapMedicationEndpoints();
 app.MapMedicationIntakeEndpoints();
 app.MapReminderEndpoints();
+app.MapWeatherEndpoints();
 
 await app.Services.MigrateDatabaseAsync();
 

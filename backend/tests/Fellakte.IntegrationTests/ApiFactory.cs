@@ -1,4 +1,5 @@
 using Fellakte.Infrastructure.Persistence;
+using Fellakte.IntegrationTests.Weather;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -17,6 +18,8 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         Environment.GetEnvironmentVariable("TEST_DATABASE")
         ?? "Host=localhost;Database=fellakte_tests;Username=fellakte;Password=fellakte";
 
+    public OpenMeteoStub OpenMeteo { get; } = new();
+
     public async ValueTask InitializeAsync()
     {
         // The API creates the database again when it applies its migrations on startup.
@@ -31,6 +34,10 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseSetting("ConnectionStrings:Default", ConnectionString);
-        builder.ConfigureTestServices(services => services.AddSingleton<TimeProvider, FixedClock>());
+        builder.ConfigureTestServices(services =>
+        {
+            services.AddSingleton<TimeProvider, FixedClock>();
+            services.ConfigureHttpClientDefaults(http => http.ConfigurePrimaryHttpMessageHandler(() => OpenMeteo));
+        });
     }
 }
