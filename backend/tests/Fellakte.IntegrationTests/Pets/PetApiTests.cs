@@ -4,7 +4,7 @@ using System.Text.Json.Nodes;
 
 namespace Fellakte.IntegrationTests.Pets;
 
-public class PetApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
+public class PetApiTests(ApiFactory factory)
 {
     private readonly HttpClient _client = factory.CreateClient();
 
@@ -30,7 +30,7 @@ public class PetApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
 
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
 
-        var pet = await ReadAsync(await _client.GetAsync(response.Headers.Location, Token));
+        var pet = await (await _client.GetAsync(response.Headers.Location, Token)).ReadJsonAsync();
         Assert.Equal("Peppy", (string?)pet["name"]);
         Assert.Equal("dog", (string?)pet["species"]);
         Assert.Equal("Dackel", (string?)pet["breed"]);
@@ -47,7 +47,7 @@ public class PetApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
             url, new { name = "Spike", species = "reptile", breed = "Bartagame" }, Token);
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        var pet = await ReadAsync(await _client.GetAsync(url, Token));
+        var pet = await (await _client.GetAsync(url, Token)).ReadJsonAsync();
         Assert.Equal("reptile", (string?)pet["species"]);
         Assert.Equal("Bartagame", (string?)pet["breed"]);
     }
@@ -83,7 +83,7 @@ public class PetApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
     {
         var response = await _client.PostAsJsonAsync("/api/pets", new { name = "", chipNumber = "1" }, Token);
 
-        var errors = (await ReadAsync(response, HttpStatusCode.BadRequest))["errors"]!.AsObject();
+        var errors = (await response.ReadJsonAsync(HttpStatusCode.BadRequest))["errors"]!.AsObject();
         Assert.Equal(["name", "species", "chipNumber"], errors.Select(error => error.Key));
     }
 
@@ -110,12 +110,5 @@ public class PetApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
         var response = await _client.PostAsJsonAsync("/api/pets", new { name, species }, Token);
         response.EnsureSuccessStatusCode();
         return response.Headers.Location!;
-    }
-
-    private static async Task<JsonObject> ReadAsync(
-        HttpResponseMessage response, HttpStatusCode expected = HttpStatusCode.OK)
-    {
-        Assert.Equal(expected, response.StatusCode);
-        return (await response.Content.ReadFromJsonAsync<JsonObject>(Token))!;
     }
 }

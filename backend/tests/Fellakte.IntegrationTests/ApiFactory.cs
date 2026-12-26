@@ -3,6 +3,9 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 
+// One API and one database for all test classes, because they run in parallel.
+[assembly: AssemblyFixture(typeof(Fellakte.IntegrationTests.ApiFactory))]
+
 namespace Fellakte.IntegrationTests;
 
 /// <summary>Runs the real API against a fresh PostgreSQL database that only the tests use.</summary>
@@ -18,6 +21,9 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         var options = new DbContextOptionsBuilder<FellakteDbContext>().UseNpgsql(ConnectionString).Options;
         await using var db = new FellakteDbContext(options);
         await db.Database.EnsureDeletedAsync();
+
+        // Start once up front. Otherwise parallel test classes could each start the API.
+        StartServer();
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder) =>

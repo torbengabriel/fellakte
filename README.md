@@ -36,15 +36,21 @@ If port 8080 or 5432 is already in use, copy `.env.example` to `.env` and change
 | PUT    | `/api/pets/{id}` | Update a pet  |
 | DELETE | `/api/pets/{id}` | Delete a pet  |
 
+The vaccination record of a pet works the same way under `/api/pets/{petId}/vaccinations`.
+
 ```sh
 curl http://localhost:8080/api/pets \
   -H "Content-Type: application/json" \
   -d '{"name": "Peppy", "species": "dog", "breed": "Dackel", "dateOfBirth": "2021-05-14"}'
 ```
 
-`name` and `species` are required. Species: `dog`, `cat`, `bird`, `reptile`, `horse`, `goat`,
-`smallMammal`, `fish`, `exotic`, `other`. Errors are returned as
-[problem details](https://www.rfc-editor.org/rfc/rfc9457).
+**Pets:** `name` and `species` are required. Species: `dog`, `cat`, `bird`, `reptile`, `horse`, `goat`,
+`smallMammal`, `fish`, `exotic`, `other`.
+
+**Vaccinations:** `vaccine` and `vaccinatedOn` are required, `validUntil`, `veterinarian` and
+`batchNumber` are optional.
+
+Errors are returned as [problem details](https://www.rfc-editor.org/rfc/rfc9457).
 
 ## Architecture
 
@@ -74,7 +80,7 @@ database (`fellakte_tests`), which is separate from your own data and recreated 
 - [x] Project skeleton: API, PostgreSQL, Docker Compose, Makefile
 - [x] Manage pets
 - [x] Store pets in PostgreSQL, automated tests
-- [ ] Vaccination record
+- [x] Vaccination record
 - [ ] Medication plan
 - [ ] Reminders: due vaccinations and today's medication
 - [ ] Flutter app

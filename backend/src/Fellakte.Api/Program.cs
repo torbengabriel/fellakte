@@ -2,7 +2,9 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Fellakte.Api.ErrorHandling;
 using Fellakte.Api.Pets;
+using Fellakte.Api.Vaccinations;
 using Fellakte.Application.Pets;
+using Fellakte.Application.Vaccinations;
 using Fellakte.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -19,6 +21,7 @@ builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadReq
 
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<IPetService, PetService>();
+builder.Services.AddScoped<IVaccinationService, VaccinationService>();
 builder.Services.AddInfrastructure();
 
 var app = builder.Build();
@@ -28,6 +31,7 @@ app.UseStatusCodePages();
 
 app.MapHealthChecks("/health");
 app.MapPetEndpoints();
+app.MapVaccinationEndpoints();
 
 await app.Services.MigrateDatabaseAsync();
 
