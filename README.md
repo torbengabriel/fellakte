@@ -6,8 +6,9 @@ A digital health record for your pets. "Fellakte" is German for "fur file".
 
 ## Tech stack
 
-- **Backend:** .NET 10, ASP.NET Core Minimal APIs
+- **Backend:** .NET 10, ASP.NET Core Minimal APIs, Entity Framework Core
 - **Database:** PostgreSQL 17
+- **Tests:** xUnit
 - **App:** Flutter (planned)
 - **Tooling:** Docker Compose, Make
 
@@ -57,13 +58,22 @@ Api ──────────────► Application ──► Domain
 - **Infrastructure:** implementations of those interfaces
 - **Api:** HTTP endpoints and dependency injection
 
-Pets are currently kept in memory and are lost on restart. PostgreSQL is next.
+Database migrations are applied when the API starts.
+
+## Tests
+
+```sh
+make test
+```
+
+Unit tests cover the rules of the domain. Integration tests call the real API with a real PostgreSQL
+database (`fellakte_tests`), which is separate from your own data and recreated on every run.
 
 ## Roadmap
 
 - [x] Project skeleton: API, PostgreSQL, Docker Compose, Makefile
 - [x] Manage pets
-- [ ] Store pets in PostgreSQL, automated tests
+- [x] Store pets in PostgreSQL, automated tests
 - [ ] Vaccination record
 - [ ] Medication plan
 - [ ] Reminders: due vaccinations and today's medication

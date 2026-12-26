@@ -3,13 +3,12 @@ using System.Text.Json.Serialization;
 using Fellakte.Api.ErrorHandling;
 using Fellakte.Api.Pets;
 using Fellakte.Application.Pets;
-using Fellakte.Infrastructure.Pets;
+using Fellakte.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ValidationExceptionHandler>();
-builder.Services.AddHealthChecks();
 
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(
@@ -19,8 +18,8 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = false);
 
 builder.Services.AddSingleton(TimeProvider.System);
-builder.Services.AddSingleton<IPetRepository, InMemoryPetRepository>();
 builder.Services.AddScoped<IPetService, PetService>();
+builder.Services.AddInfrastructure();
 
 var app = builder.Build();
 
@@ -30,4 +29,6 @@ app.UseStatusCodePages();
 app.MapHealthChecks("/health");
 app.MapPetEndpoints();
 
-app.Run();
+await app.Services.MigrateDatabaseAsync();
+
+await app.RunAsync();

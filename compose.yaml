@@ -28,5 +28,17 @@ services:
       db:
         condition: service_healthy
 
+  # Not part of "make up", started by "make test".
+  tests:
+    build:
+      context: ./backend
+      target: test
+    profiles: ["test"]
+    environment:
+      TEST_DATABASE: Host=db;Database=fellakte_tests;Username=${POSTGRES_USER:-fellakte};Password=${POSTGRES_PASSWORD:-fellakte}
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   db-data:

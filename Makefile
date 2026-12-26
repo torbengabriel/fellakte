@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help up down logs ps db-shell clean build
+.PHONY: help up down logs ps db-shell clean build test migration
 
 help: ## Show available commands
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -22,5 +22,13 @@ db-shell: ## Open psql inside the database container
 clean: ## Stop everything and DELETE the database
 	docker compose down --volumes
 
+test: ## Run all tests in Docker, against a separate database
+	docker compose --profile test build tests && docker compose run --rm tests
+
 build: ## Build the backend locally (needs the .NET 10 SDK)
 	dotnet build backend/Fellakte.slnx
+
+migration: ## Create a migration, e.g. make migration name=AddVaccinations (needs the SDK)
+	cd backend && dotnet tool restore && dotnet ef migrations add $(name) \
+		--project src/Fellakte.Infrastructure --startup-project src/Fellakte.Api \
+		--output-dir Persistence/Migrations

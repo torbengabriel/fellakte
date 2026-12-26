@@ -13,6 +13,13 @@ COPY src/ src/
 RUN dotnet publish src/Fellakte.Api/Fellakte.Api.csproj \
     --configuration Release --no-restore --output /app -p:UseAppHost=false
 
+# Only built by "make test".
+FROM build AS test
+COPY global.json ./
+COPY tests/ tests/
+RUN dotnet build tests/Fellakte.UnitTests && dotnet build tests/Fellakte.IntegrationTests
+ENTRYPOINT ["sh", "-c", "dotnet test --no-build --project tests/Fellakte.UnitTests && dotnet test --no-build --project tests/Fellakte.IntegrationTests"]
+
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
 COPY --from=build /app .

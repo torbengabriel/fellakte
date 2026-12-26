@@ -5,4 +5,8 @@
     <Project Path="src/Fellakte.Domain/Fellakte.Domain.csproj" />
     <Project Path="src/Fellakte.Infrastructure/Fellakte.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Fellakte.IntegrationTests/Fellakte.IntegrationTests.csproj" />
+    <Project Path="tests/Fellakte.UnitTests/Fellakte.UnitTests.csproj" />
+  </Folder>
 </Solution>
