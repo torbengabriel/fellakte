@@ -2,6 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 abstract final class AppColors {
   static const primary = Color(0xFFE53935);
+
+  /// Primary, but dark enough for small text.
+  static const alert = Color(0xFFC62828);
   static const primaryLight = Color(0xFFFFEAEA);
   static const background = Color(0xFFFFFFFF);
   static const surface = Color(0xFFF6F7F8);
@@ -48,6 +51,16 @@ ThemeData buildAppTheme() {
       focusedBorder: OutlineInputBorder(
         borderRadius: radius,
         borderSide: const BorderSide(color: AppColors.primary, width: 2),
+      ),
+    ),
+    chipTheme: const ChipThemeData(
+      backgroundColor: AppColors.surface,
+      side: BorderSide(color: Colors.transparent, width: 2),
+      labelStyle: TextStyle(
+        fontFamily: 'Inter',
+        fontSize: 15,
+        fontWeight: FontWeight.w500,
+        color: AppColors.text,
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(

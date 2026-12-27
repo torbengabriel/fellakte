@@ -1,11 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/app_theme.dart';
 import '../../../core/calendar.dart';
-import '../../../core/page_width.dart';
+import '../../../core/text.dart';
+import '../../../core/widgets/choice_input.dart';
+import '../../../core/widgets/date_input.dart';
+import '../../../core/widgets/record_form_page.dart';
+import '../../../core/widgets/single_line_input.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/pets_controller.dart';
 import '../model/pet.dart';
@@ -26,19 +28,17 @@ class PetFormPage extends ConsumerStatefulWidget {
   ConsumerState<PetFormPage> createState() => _PetFormPageState();
 }
 
-class _PetFormPageState extends ConsumerState<PetFormPage> {
-  static const _maxTextLength = 100;
+class _PetFormPageState extends RecordFormState<PetFormPage> {
   static final _chipNumberPattern = RegExp(r'^\d{15}$');
 
-  final _formKey = GlobalKey<FormState>();
   late final _name = TextEditingController(text: _initial?.name);
   late final _breed = TextEditingController(text: _initial?.breed);
   late final _chipNumber = TextEditingController(text: _initial?.chipNumber);
   late Species? _species = _initial?.species;
   late DateTime? _dateOfBirth = _initial?.dateOfBirth;
-  bool _busy = false;
 
   PetDetails? get _initial => widget.pet?.details;
+  AppLocalizations get _l10n => AppLocalizations.of(context);
 
   @override
   void dispose() {
@@ -49,313 +49,93 @@ class _PetFormPageState extends ConsumerState<PetFormPage> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final pet = widget.pet;
+  String get title => canDelete ? _l10n.editPet : _l10n.addPet;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          pet == null ? l10n.addPet : l10n.editPet,
-          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
-        ),
-        actions: [
-          if (pet != null)
-            IconButton(
-              onPressed: _busy ? null : () => _delete(pet),
-              tooltip: l10n.delete,
-              icon: const Icon(Icons.delete_outline),
-            ),
-        ],
+  @override
+  bool get canDelete => widget.pet != null;
+
+  @override
+  DeleteQuestion get deleteQuestion => (
+    title: _l10n.deleteTitle(_initial!.name),
+    message: _l10n.deletePetMessage,
+  );
+
+  @override
+  List<Widget> get fields {
+    final today = ref.watch(todayProvider)();
+
+    return [
+      SingleLineInput(
+        controller: _name,
+        label: _l10n.name,
+        requiredMessage: _l10n.nameRequired,
       ),
-      body: SafeArea(
-        child: PageWidth(
-          child: Form(
-            key: _formKey,
-            autovalidateMode: AutovalidateMode.onUserInteractionIfError,
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 20,
-                children: [
-                  TextFormField(
-                    controller: _name,
-                    maxLength: _maxTextLength,
-                    textCapitalization: TextCapitalization.words,
-                    textInputAction: TextInputAction.next,
-                    decoration: InputDecoration(
-                      labelText: l10n.name,
-                      counterText: '',
-                    ),
-                    validator: (value) =>
-                        _trimToNull(value) == null ? l10n.nameRequired : null,
-                  ),
-                  _SpeciesField(
-                    initialValue: _species,
-                    onChanged: (species) => _species = species,
-                  ),
-                  TextFormField(
-                    controller: _breed,
-                    maxLength: _maxTextLength,
-                    textCapitalization: TextCapitalization.words,
-                    textInputAction: TextInputAction.next,
-                    decoration: InputDecoration(
-                      labelText: l10n.breed,
-                      helperText: l10n.optional,
-                      counterText: '',
-                    ),
-                  ),
-                  _DateField(
-                    label: l10n.dateOfBirth,
-                    value: _dateOfBirth,
-                    onChanged: (date) => setState(() => _dateOfBirth = date),
-                  ),
-                  TextFormField(
-                    controller: _chipNumber,
-                    keyboardType: TextInputType.number,
-                    decoration: InputDecoration(
-                      labelText: l10n.chipNumber,
-                      helperText: l10n.optional,
-                    ),
-                    validator: (value) {
-                      final number = _normalizeChipNumber(value);
-                      return number == null ||
-                              _chipNumberPattern.hasMatch(number)
-                          ? null
-                          : l10n.chipNumberInvalid;
-                    },
-                  ),
-                  FilledButton(
-                    onPressed: _busy ? null : _save,
-                    child: Text(l10n.save),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
+      ChoiceInput(
+        label: _l10n.species,
+        value: _species,
+        options: Species.values,
+        optionLabel: _l10n.speciesLabel,
+        optionIcon: (species) =>
+            SvgPicture.asset(species.trackAsset, excludeFromSemantics: true),
+        onChanged: (species) => _species = species,
+        requiredMessage: _l10n.speciesRequired,
       ),
-    );
+      SingleLineInput(controller: _breed, label: _l10n.breed),
+      DateInput(
+        label: _l10n.dateOfBirth,
+        value: _dateOfBirth,
+        // Some parrots and tortoises get very old.
+        firstDate: DateTime(today.year - 150),
+        lastDate: today,
+        suggestedDate: today,
+        startWithYear: true,
+        isOptional: true,
+        onChanged: (date) => _dateOfBirth = date,
+      ),
+      TextFormField(
+        controller: _chipNumber,
+        keyboardType: TextInputType.number,
+        decoration: InputDecoration(
+          labelText: _l10n.chipNumber,
+          helperText: _l10n.optional,
+        ),
+        validator: (value) {
+          final number = _normalizeChipNumber(value);
+          return number == null || _chipNumberPattern.hasMatch(number)
+              ? null
+              : _l10n.chipNumberInvalid;
+        },
+      ),
+    ];
   }
 
-  Future<void> _save() async {
-    if (!_formKey.currentState!.validate()) {
-      return;
-    }
-
+  @override
+  Future<void> save() {
     final details = PetDetails(
       name: _name.text.trim(),
       species: _species!,
-      breed: _trimToNull(_breed.text),
+      breed: trimToNull(_breed.text),
       dateOfBirth: _dateOfBirth,
       chipNumber: _normalizeChipNumber(_chipNumber.text),
     );
     final pets = ref.read(petsProvider.notifier);
 
-    await _run(
-      () => switch (widget.pet) {
-        final pet? => pets.edit(pet.id, details),
-        null => pets.create(details),
-      },
-      errorMessage: AppLocalizations.of(context).savingFailed,
-    );
+    return switch (widget.pet) {
+      final pet? => pets.edit(pet.id, details),
+      null => pets.create(details),
+    };
   }
 
-  Future<void> _delete(Pet pet) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (_) => _DeleteDialog(pet.details.name),
-    );
-    if (confirmed != true || !mounted) {
-      return;
-    }
+  @override
+  Future<void> delete() =>
+      ref.read(petsProvider.notifier).delete(widget.pet!.id);
 
-    await _run(
-      () => ref.read(petsProvider.notifier).delete(pet.id),
-      errorMessage: AppLocalizations.of(context).deletingFailed,
-    );
-  }
-
-  /// Closes the page if [action] succeeds, otherwise shows [errorMessage].
-  Future<void> _run(
-    Future<void> Function() action, {
-    required String errorMessage,
-  }) async {
-    setState(() => _busy = true);
-    try {
-      await action();
-      if (mounted) {
-        Navigator.of(context).pop();
-      }
-    } on Exception {
-      if (mounted) {
-        setState(() => _busy = false);
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(errorMessage)));
-      }
-    }
-  }
-
-  static String? _trimToNull(String? value) {
-    final trimmed = value?.trim() ?? '';
-    return trimmed.isEmpty ? null : trimmed;
-  }
+  /// The page of the pet makes no sense anymore, so go back to the list.
+  @override
+  void closeAfterDelete() =>
+      Navigator.of(context).popUntil((route) => route.isFirst);
 
   /// Chip numbers are often printed in groups, e.g. "276 0981 0123 4567".
   static String? _normalizeChipNumber(String? value) =>
-      _trimToNull(value?.replaceAll(' ', ''));
-}
-
-class _SpeciesField extends FormField<Species> {
-  _SpeciesField({super.initialValue, required ValueChanged<Species> onChanged})
-    : super(
-        validator: (value) => value == null ? '' : null,
-        builder: (field) {
-          final context = field.context;
-          final l10n = AppLocalizations.of(context);
-
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 10,
-            children: [
-              Text(
-                l10n.species,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final species in Species.values)
-                    ChoiceChip(
-                      avatar: SvgPicture.asset(
-                        species.trackAsset,
-                        excludeFromSemantics: true,
-                      ),
-                      label: Text(l10n.speciesLabel(species)),
-                      labelStyle: const TextStyle(
-                        fontSize: 15,
-                        color: AppColors.text,
-                      ),
-                      showCheckmark: false,
-                      backgroundColor: AppColors.surface,
-                      selectedColor: AppColors.primaryLight,
-                      side: BorderSide(
-                        width: 2,
-                        color: field.value == species
-                            ? AppColors.primary
-                            : Colors.transparent,
-                      ),
-                      selected: field.value == species,
-                      onSelected: (_) {
-                        field.didChange(species);
-                        onChanged(species);
-                      },
-                    ),
-                ],
-              ),
-              if (field.hasError && field.value == null)
-                Text(
-                  l10n.speciesRequired,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Theme.of(context).colorScheme.error,
-                  ),
-                ),
-            ],
-          );
-        },
-      );
-}
-
-class _DateField extends ConsumerWidget {
-  const _DateField({
-    required this.label,
-    required this.value,
-    required this.onChanged,
-  });
-
-  final String label;
-  final DateTime? value;
-  final ValueChanged<DateTime?> onChanged;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-
-    return Semantics(
-      button: true,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: () => _pick(context, ref.read(todayProvider)()),
-        child: InputDecorator(
-          isEmpty: value == null,
-          decoration: InputDecoration(
-            labelText: label,
-            helperText: l10n.optional,
-            suffixIcon: value == null
-                ? const Icon(Icons.calendar_today_outlined)
-                : IconButton(
-                    onPressed: () => onChanged(null),
-                    tooltip: l10n.clear,
-                    icon: const Icon(Icons.close),
-                  ),
-          ),
-          child: switch (value) {
-            final date? => Text(
-              DateFormat.yMMMMd(l10n.localeName).format(date),
-              style: Theme.of(context).textTheme.bodyLarge,
-            ),
-            null => null,
-          },
-        ),
-      ),
-    );
-  }
-
-  Future<void> _pick(BuildContext context, DateTime today) async {
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: value ?? today,
-      // Some parrots and tortoises get very old.
-      firstDate: DateTime(today.year - 150),
-      lastDate: today,
-      initialDatePickerMode: value == null
-          ? DatePickerMode.year
-          : DatePickerMode.day,
-    );
-    if (picked != null) {
-      onChanged(picked);
-    }
-  }
-}
-
-class _DeleteDialog extends StatelessWidget {
-  const _DeleteDialog(this.name);
-
-  final String name;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-
-    return AlertDialog(
-      title: Text(l10n.deletePetTitle(name)),
-      content: Text(l10n.deletePetMessage),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(false),
-          child: Text(l10n.cancel),
-        ),
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(true),
-          child: Text(l10n.delete),
-        ),
-      ],
-    );
-  }
+      trimToNull(value?.replaceAll(' ', ''));
 }

@@ -23,13 +23,31 @@
   "chipNumberInvalid": "Die Chipnummer hat 15 Ziffern.",
   "savingFailed": "Speichern hat nicht geklappt. Bitte versuch es noch einmal.",
   "deletingFailed": "Löschen hat nicht geklappt. Bitte versuch es noch einmal.",
-  "deletePetTitle": "{name} löschen?",
-  "@deletePetTitle": { "placeholders": { "name": { "type": "String" } } },
+  "deleteTitle": "{name} löschen?",
+  "@deleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "deletePetMessage": "Impfpass und Medikamentenplan werden auch gelöscht. Das lässt sich nicht rückgängig machen.",
   "ageYears": "{count, plural, one{1 Jahr} other{{count} Jahre}}",
-  "@ageYears": { "placeholders": { "count": { "type": "int" } } },
+  "@ageYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ageMonths": "{count, plural, =0{unter 1 Monat} one{1 Monat} other{{count} Monate}}",
-  "@ageMonths": { "placeholders": { "count": { "type": "int" } } },
+  "@ageMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "speciesDog": "Hund",
   "speciesCat": "Katze",
   "speciesBird": "Vogel",
@@ -39,5 +57,158 @@
   "speciesSmallMammal": "Kleintier",
   "speciesFish": "Fisch",
   "speciesExotic": "Exot",
-  "speciesOther": "Anderes Tier"
+  "speciesOther": "Anderes Tier",
+  "deleteMessage": "Das lässt sich nicht rückgängig machen.",
+  "chipNumberLabel": "Chip {number}",
+  "@chipNumberLabel": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "vaccinationRecord": "Impfpass",
+  "noVaccinations": "Noch keine Impfungen eingetragen.",
+  "addVaccination": "Impfung hinzufügen",
+  "editVaccination": "Impfung bearbeiten",
+  "vaccine": "Impfung gegen",
+  "vaccineRequired": "Bitte gib an, wogegen geimpft wurde.",
+  "vaccinatedOn": "Geimpft am",
+  "validUntil": "Gültig bis",
+  "validUntilInvalid": "Muss nach dem Impfdatum liegen.",
+  "veterinarian": "Tierarztpraxis",
+  "batchNumber": "Chargennummer",
+  "vaccinatedOnLabel": "Geimpft am {date}",
+  "@vaccinatedOnLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "validUntilLabel": "Gültig bis {date}",
+  "@validUntilLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "expiresSoonOn": "Läuft am {date} ab",
+  "@expiresSoonOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "expiredOn": "Abgelaufen am {date}",
+  "@expiredOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vaccinationReplaced": "Inzwischen aufgefrischt",
+  "medicationPlan": "Medikamente",
+  "noMedications": "Keine Medikamente eingetragen.",
+  "addMedication": "Medikament hinzufügen",
+  "editMedication": "Medikament bearbeiten",
+  "medicationName": "Name des Medikaments",
+  "dosageForm": "Darreichungsform",
+  "doseAmount": "Menge",
+  "doseAmountHint": "z. B. 1/4 oder 0,5",
+  "doseAmountInvalid": "Bitte gib eine Menge wie 1/4, 2 oder 0,5 ein.",
+  "doseUnit": "Einheit",
+  "interval": "Wie oft?",
+  "intervalLabel": "{days, plural, one{Täglich} other{Alle {days} Tage}}",
+  "@intervalLabel": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "customInterval": "Anderer Abstand",
+  "customIntervalDays": "Alle wie viele Tage?",
+  "customIntervalInvalid": "Bitte gib eine Zahl von 1 bis {max} ein.",
+  "@customIntervalInvalid": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "times": "Uhrzeiten (optional)",
+  "addTime": "Uhrzeit",
+  "timesLabel": "{times} Uhr",
+  "@timesLabel": {
+    "placeholders": {
+      "times": {
+        "type": "String"
+      }
+    }
+  },
+  "startsOn": "Beginn",
+  "endsOn": "Ende",
+  "endsOnInvalid": "Darf nicht vor dem Beginn liegen.",
+  "dueToday": "Heute dran",
+  "nextIntake": "Nächstes Mal: {date}",
+  "@nextIntake": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "medicationEnded": "Beendet",
+  "formTablet": "Tablette",
+  "formCapsule": "Kapsel",
+  "formDrops": "Tropfen",
+  "formLiquid": "Flüssigkeit",
+  "formPowder": "Pulver",
+  "formPaste": "Paste",
+  "formOintment": "Salbe",
+  "formSpray": "Spray",
+  "formSpotOn": "Spot-on",
+  "formInjection": "Injektion",
+  "formOther": "Sonstiges",
+  "unitPiece": "Stück",
+  "unitDrop": "Tropfen",
+  "unitMilliliter": "ml",
+  "unitMilligram": "mg",
+  "unitGram": "g",
+  "unitApplication": "{count, plural, one{Anwendung} other{Anwendungen}}",
+  "@unitApplication": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tablets": "{count, plural, one{Tablette} other{Tabletten}}",
+  "@tablets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "capsules": "{count, plural, one{Kapsel} other{Kapseln}}",
+  "@capsules": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pipettes": "{count, plural, one{Pipette} other{Pipetten}}",
+  "@pipettes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

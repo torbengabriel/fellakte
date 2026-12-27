@@ -229,11 +229,11 @@ abstract class AppLocalizations {
   /// **'Löschen hat nicht geklappt. Bitte versuch es noch einmal.'**
   String get deletingFailed;
 
-  /// No description provided for @deletePetTitle.
+  /// No description provided for @deleteTitle.
   ///
   /// In de, this message translates to:
   /// **'{name} löschen?'**
-  String deletePetTitle(String name);
+  String deleteTitle(String name);
 
   /// No description provided for @deletePetMessage.
   ///
@@ -312,6 +312,378 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Anderes Tier'**
   String get speciesOther;
+
+  /// No description provided for @deleteMessage.
+  ///
+  /// In de, this message translates to:
+  /// **'Das lässt sich nicht rückgängig machen.'**
+  String get deleteMessage;
+
+  /// No description provided for @chipNumberLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Chip {number}'**
+  String chipNumberLabel(String number);
+
+  /// No description provided for @vaccinationRecord.
+  ///
+  /// In de, this message translates to:
+  /// **'Impfpass'**
+  String get vaccinationRecord;
+
+  /// No description provided for @noVaccinations.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Impfungen eingetragen.'**
+  String get noVaccinations;
+
+  /// No description provided for @addVaccination.
+  ///
+  /// In de, this message translates to:
+  /// **'Impfung hinzufügen'**
+  String get addVaccination;
+
+  /// No description provided for @editVaccination.
+  ///
+  /// In de, this message translates to:
+  /// **'Impfung bearbeiten'**
+  String get editVaccination;
+
+  /// No description provided for @vaccine.
+  ///
+  /// In de, this message translates to:
+  /// **'Impfung gegen'**
+  String get vaccine;
+
+  /// No description provided for @vaccineRequired.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte gib an, wogegen geimpft wurde.'**
+  String get vaccineRequired;
+
+  /// No description provided for @vaccinatedOn.
+  ///
+  /// In de, this message translates to:
+  /// **'Geimpft am'**
+  String get vaccinatedOn;
+
+  /// No description provided for @validUntil.
+  ///
+  /// In de, this message translates to:
+  /// **'Gültig bis'**
+  String get validUntil;
+
+  /// No description provided for @validUntilInvalid.
+  ///
+  /// In de, this message translates to:
+  /// **'Muss nach dem Impfdatum liegen.'**
+  String get validUntilInvalid;
+
+  /// No description provided for @veterinarian.
+  ///
+  /// In de, this message translates to:
+  /// **'Tierarztpraxis'**
+  String get veterinarian;
+
+  /// No description provided for @batchNumber.
+  ///
+  /// In de, this message translates to:
+  /// **'Chargennummer'**
+  String get batchNumber;
+
+  /// No description provided for @vaccinatedOnLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Geimpft am {date}'**
+  String vaccinatedOnLabel(String date);
+
+  /// No description provided for @validUntilLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Gültig bis {date}'**
+  String validUntilLabel(String date);
+
+  /// No description provided for @expiresSoonOn.
+  ///
+  /// In de, this message translates to:
+  /// **'Läuft am {date} ab'**
+  String expiresSoonOn(String date);
+
+  /// No description provided for @expiredOn.
+  ///
+  /// In de, this message translates to:
+  /// **'Abgelaufen am {date}'**
+  String expiredOn(String date);
+
+  /// No description provided for @vaccinationReplaced.
+  ///
+  /// In de, this message translates to:
+  /// **'Inzwischen aufgefrischt'**
+  String get vaccinationReplaced;
+
+  /// No description provided for @medicationPlan.
+  ///
+  /// In de, this message translates to:
+  /// **'Medikamente'**
+  String get medicationPlan;
+
+  /// No description provided for @noMedications.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Medikamente eingetragen.'**
+  String get noMedications;
+
+  /// No description provided for @addMedication.
+  ///
+  /// In de, this message translates to:
+  /// **'Medikament hinzufügen'**
+  String get addMedication;
+
+  /// No description provided for @editMedication.
+  ///
+  /// In de, this message translates to:
+  /// **'Medikament bearbeiten'**
+  String get editMedication;
+
+  /// No description provided for @medicationName.
+  ///
+  /// In de, this message translates to:
+  /// **'Name des Medikaments'**
+  String get medicationName;
+
+  /// No description provided for @dosageForm.
+  ///
+  /// In de, this message translates to:
+  /// **'Darreichungsform'**
+  String get dosageForm;
+
+  /// No description provided for @doseAmount.
+  ///
+  /// In de, this message translates to:
+  /// **'Menge'**
+  String get doseAmount;
+
+  /// No description provided for @doseAmountHint.
+  ///
+  /// In de, this message translates to:
+  /// **'z. B. 1/4 oder 0,5'**
+  String get doseAmountHint;
+
+  /// No description provided for @doseAmountInvalid.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte gib eine Menge wie 1/4, 2 oder 0,5 ein.'**
+  String get doseAmountInvalid;
+
+  /// No description provided for @doseUnit.
+  ///
+  /// In de, this message translates to:
+  /// **'Einheit'**
+  String get doseUnit;
+
+  /// No description provided for @interval.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie oft?'**
+  String get interval;
+
+  /// No description provided for @intervalLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'{days, plural, one{Täglich} other{Alle {days} Tage}}'**
+  String intervalLabel(int days);
+
+  /// No description provided for @customInterval.
+  ///
+  /// In de, this message translates to:
+  /// **'Anderer Abstand'**
+  String get customInterval;
+
+  /// No description provided for @customIntervalDays.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle wie viele Tage?'**
+  String get customIntervalDays;
+
+  /// No description provided for @customIntervalInvalid.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte gib eine Zahl von 1 bis {max} ein.'**
+  String customIntervalInvalid(int max);
+
+  /// No description provided for @times.
+  ///
+  /// In de, this message translates to:
+  /// **'Uhrzeiten (optional)'**
+  String get times;
+
+  /// No description provided for @addTime.
+  ///
+  /// In de, this message translates to:
+  /// **'Uhrzeit'**
+  String get addTime;
+
+  /// No description provided for @timesLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'{times} Uhr'**
+  String timesLabel(String times);
+
+  /// No description provided for @startsOn.
+  ///
+  /// In de, this message translates to:
+  /// **'Beginn'**
+  String get startsOn;
+
+  /// No description provided for @endsOn.
+  ///
+  /// In de, this message translates to:
+  /// **'Ende'**
+  String get endsOn;
+
+  /// No description provided for @endsOnInvalid.
+  ///
+  /// In de, this message translates to:
+  /// **'Darf nicht vor dem Beginn liegen.'**
+  String get endsOnInvalid;
+
+  /// No description provided for @dueToday.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute dran'**
+  String get dueToday;
+
+  /// No description provided for @nextIntake.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächstes Mal: {date}'**
+  String nextIntake(String date);
+
+  /// No description provided for @medicationEnded.
+  ///
+  /// In de, this message translates to:
+  /// **'Beendet'**
+  String get medicationEnded;
+
+  /// No description provided for @formTablet.
+  ///
+  /// In de, this message translates to:
+  /// **'Tablette'**
+  String get formTablet;
+
+  /// No description provided for @formCapsule.
+  ///
+  /// In de, this message translates to:
+  /// **'Kapsel'**
+  String get formCapsule;
+
+  /// No description provided for @formDrops.
+  ///
+  /// In de, this message translates to:
+  /// **'Tropfen'**
+  String get formDrops;
+
+  /// No description provided for @formLiquid.
+  ///
+  /// In de, this message translates to:
+  /// **'Flüssigkeit'**
+  String get formLiquid;
+
+  /// No description provided for @formPowder.
+  ///
+  /// In de, this message translates to:
+  /// **'Pulver'**
+  String get formPowder;
+
+  /// No description provided for @formPaste.
+  ///
+  /// In de, this message translates to:
+  /// **'Paste'**
+  String get formPaste;
+
+  /// No description provided for @formOintment.
+  ///
+  /// In de, this message translates to:
+  /// **'Salbe'**
+  String get formOintment;
+
+  /// No description provided for @formSpray.
+  ///
+  /// In de, this message translates to:
+  /// **'Spray'**
+  String get formSpray;
+
+  /// No description provided for @formSpotOn.
+  ///
+  /// In de, this message translates to:
+  /// **'Spot-on'**
+  String get formSpotOn;
+
+  /// No description provided for @formInjection.
+  ///
+  /// In de, this message translates to:
+  /// **'Injektion'**
+  String get formInjection;
+
+  /// No description provided for @formOther.
+  ///
+  /// In de, this message translates to:
+  /// **'Sonstiges'**
+  String get formOther;
+
+  /// No description provided for @unitPiece.
+  ///
+  /// In de, this message translates to:
+  /// **'Stück'**
+  String get unitPiece;
+
+  /// No description provided for @unitDrop.
+  ///
+  /// In de, this message translates to:
+  /// **'Tropfen'**
+  String get unitDrop;
+
+  /// No description provided for @unitMilliliter.
+  ///
+  /// In de, this message translates to:
+  /// **'ml'**
+  String get unitMilliliter;
+
+  /// No description provided for @unitMilligram.
+  ///
+  /// In de, this message translates to:
+  /// **'mg'**
+  String get unitMilligram;
+
+  /// No description provided for @unitGram.
+  ///
+  /// In de, this message translates to:
+  /// **'g'**
+  String get unitGram;
+
+  /// No description provided for @unitApplication.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, one{Anwendung} other{Anwendungen}}'**
+  String unitApplication(int count);
+
+  /// No description provided for @tablets.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, one{Tablette} other{Tabletten}}'**
+  String tablets(int count);
+
+  /// No description provided for @capsules.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, one{Kapsel} other{Kapseln}}'**
+  String capsules(int count);
+
+  /// No description provided for @pipettes.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, one{Pipette} other{Pipetten}}'**
+  String pipettes(int count);
 }
 
 class _AppLocalizationsDelegate

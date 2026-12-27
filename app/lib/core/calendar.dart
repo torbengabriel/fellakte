@@ -13,3 +13,17 @@ String toIsoDate(DateTime value) =>
     '${value.year.toString().padLeft(4, '0')}-'
     '${value.month.toString().padLeft(2, '0')}-'
     '${value.day.toString().padLeft(2, '0')}';
+
+/// Reads an optional day from an answer of the API.
+DateTime? parseDate(Object? value) =>
+    value == null ? null : DateTime.parse(value as String);
+
+/// Days from [start] to [end], not affected by daylight saving time.
+int daysBetween(DateTime start, DateTime end) => DateTime.utc(
+  end.year,
+  end.month,
+  end.day,
+).difference(DateTime.utc(start.year, start.month, start.day)).inDays;
+
+DateTime addDays(DateTime date, int days) =>
+    DateTime(date.year, date.month, date.day + days);

@@ -1,32 +1,18 @@
-import 'package:fellakte/app.dart';
-import 'package:fellakte/core/calendar.dart';
-import 'package:fellakte/features/pets/data/pet_repository.dart';
 import 'package:fellakte/features/pets/model/pet.dart';
 import 'package:fellakte/features/pets/model/species.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../fakes.dart';
+
 void main() {
+  late TestApp app;
   late FakePetRepository repository;
 
-  setUp(() => repository = FakePetRepository());
-
-  Future<void> pumpApp(WidgetTester tester) async {
-    await tester.binding.setSurfaceSize(const Size(400, 1000));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(
-      ProviderScope(
-        retry: (_, _) => null,
-        overrides: [
-          petRepositoryProvider.overrideWithValue(repository),
-          todayProvider.overrideWithValue(() => DateTime(2026, 6, 15)),
-        ],
-        child: const FellakteApp(),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+  setUp(() {
+    app = TestApp();
+    repository = app.pets;
+  });
 
   Finder field(String label) => find.widgetWithText(TextFormField, label);
 
@@ -55,7 +41,7 @@ void main() {
       ),
     ];
 
-    await pumpApp(tester);
+    await app.pump(tester);
 
     expect(find.text('Dackel · 5 Jahre'), findsOneWidget);
     expect(find.text('Katze · 1 Monat'), findsOneWidget);
@@ -63,7 +49,7 @@ void main() {
   });
 
   testWidgets('adds a pet', (tester) async {
-    await pumpApp(tester);
+    await app.pump(tester);
     expect(find.text('Noch keine Tiere'), findsOneWidget);
 
     await tester.tap(find.text('Tier hinzufügen'));
@@ -80,7 +66,7 @@ void main() {
   });
 
   testWidgets('explains what is missing', (tester) async {
-    await pumpApp(tester);
+    await app.pump(tester);
 
     await tester.tap(find.text('Tier hinzufügen'));
     await tester.pumpAndSettle();
@@ -110,9 +96,11 @@ void main() {
         ),
       ),
     ];
-    await pumpApp(tester);
+    await app.pump(tester);
 
     await tester.tap(find.text('Pepy'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Tier bearbeiten'));
     await tester.pumpAndSettle();
     expect(find.text('14. Mai 2021'), findsOneWidget);
     await tester.enterText(field('Name'), 'Peppy');
@@ -130,8 +118,10 @@ void main() {
         details: PetDetails(name: 'Peppy', species: Species.dog),
       ),
     ];
-    await pumpApp(tester);
+    await app.pump(tester);
     await tester.tap(find.text('Peppy'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Tier bearbeiten'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byTooltip('Löschen'));
@@ -149,7 +139,7 @@ void main() {
   });
 
   testWidgets('keeps the input if saving fails', (tester) async {
-    await pumpApp(tester);
+    await app.pump(tester);
     await tester.tap(find.text('Tier hinzufügen'));
     await tester.pumpAndSettle();
     await tester.enterText(field('Name'), 'Peppy');
@@ -165,7 +155,7 @@ void main() {
 
   testWidgets('can be retried if loading fails', (tester) async {
     repository.isOffline = true;
-    await pumpApp(tester);
+    await app.pump(tester);
     expect(find.text('Keine Verbindung zum Server'), findsOneWidget);
 
     repository.isOffline = false;
@@ -174,42 +164,4 @@ void main() {
 
     expect(find.text('Noch keine Tiere'), findsOneWidget);
   });
-}
-
-class FakePetRepository implements PetRepository {
-  List<Pet> pets = [];
-  bool isOffline = false;
-
-  @override
-  Future<List<Pet>> list() async {
-    _checkConnection();
-    return [...pets];
-  }
-
-  @override
-  Future<void> create(PetDetails details) async {
-    _checkConnection();
-    pets.add(Pet(id: 'new', details: details));
-  }
-
-  @override
-  Future<void> update(String id, PetDetails details) async {
-    _checkConnection();
-    pets = [
-      for (final pet in pets)
-        pet.id == id ? Pet(id: id, details: details) : pet,
-    ];
-  }
-
-  @override
-  Future<void> delete(String id) async {
-    _checkConnection();
-    pets.removeWhere((pet) => pet.id == id);
-  }
-
-  void _checkConnection() {
-    if (isOffline) {
-      throw Exception('offline');
-    }
-  }
 }
