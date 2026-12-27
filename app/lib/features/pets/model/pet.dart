@@ -39,10 +39,7 @@ class Pet {
       name: json['name']! as String,
       species: Species.fromApi(json['species']! as String),
       breed: json['breed'] as String?,
-      dateOfBirth: switch (json['dateOfBirth']) {
-        final String date => DateTime.parse(date),
-        _ => null,
-      },
+      dateOfBirth: parseDate(json['dateOfBirth']),
       chipNumber: json['chipNumber'] as String?,
     ),
   );

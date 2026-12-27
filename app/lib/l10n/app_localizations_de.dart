@@ -82,7 +82,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Löschen hat nicht geklappt. Bitte versuch es noch einmal.';
 
   @override
-  String deletePetTitle(String name) {
+  String deleteTitle(String name) {
     return '$name löschen?';
   }
 
@@ -142,4 +142,247 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get speciesOther => 'Anderes Tier';
+
+  @override
+  String get deleteMessage => 'Das lässt sich nicht rückgängig machen.';
+
+  @override
+  String chipNumberLabel(String number) {
+    return 'Chip $number';
+  }
+
+  @override
+  String get vaccinationRecord => 'Impfpass';
+
+  @override
+  String get noVaccinations => 'Noch keine Impfungen eingetragen.';
+
+  @override
+  String get addVaccination => 'Impfung hinzufügen';
+
+  @override
+  String get editVaccination => 'Impfung bearbeiten';
+
+  @override
+  String get vaccine => 'Impfung gegen';
+
+  @override
+  String get vaccineRequired => 'Bitte gib an, wogegen geimpft wurde.';
+
+  @override
+  String get vaccinatedOn => 'Geimpft am';
+
+  @override
+  String get validUntil => 'Gültig bis';
+
+  @override
+  String get validUntilInvalid => 'Muss nach dem Impfdatum liegen.';
+
+  @override
+  String get veterinarian => 'Tierarztpraxis';
+
+  @override
+  String get batchNumber => 'Chargennummer';
+
+  @override
+  String vaccinatedOnLabel(String date) {
+    return 'Geimpft am $date';
+  }
+
+  @override
+  String validUntilLabel(String date) {
+    return 'Gültig bis $date';
+  }
+
+  @override
+  String expiresSoonOn(String date) {
+    return 'Läuft am $date ab';
+  }
+
+  @override
+  String expiredOn(String date) {
+    return 'Abgelaufen am $date';
+  }
+
+  @override
+  String get vaccinationReplaced => 'Inzwischen aufgefrischt';
+
+  @override
+  String get medicationPlan => 'Medikamente';
+
+  @override
+  String get noMedications => 'Keine Medikamente eingetragen.';
+
+  @override
+  String get addMedication => 'Medikament hinzufügen';
+
+  @override
+  String get editMedication => 'Medikament bearbeiten';
+
+  @override
+  String get medicationName => 'Name des Medikaments';
+
+  @override
+  String get dosageForm => 'Darreichungsform';
+
+  @override
+  String get doseAmount => 'Menge';
+
+  @override
+  String get doseAmountHint => 'z. B. 1/4 oder 0,5';
+
+  @override
+  String get doseAmountInvalid =>
+      'Bitte gib eine Menge wie 1/4, 2 oder 0,5 ein.';
+
+  @override
+  String get doseUnit => 'Einheit';
+
+  @override
+  String get interval => 'Wie oft?';
+
+  @override
+  String intervalLabel(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Alle $days Tage',
+      one: 'Täglich',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customInterval => 'Anderer Abstand';
+
+  @override
+  String get customIntervalDays => 'Alle wie viele Tage?';
+
+  @override
+  String customIntervalInvalid(int max) {
+    return 'Bitte gib eine Zahl von 1 bis $max ein.';
+  }
+
+  @override
+  String get times => 'Uhrzeiten (optional)';
+
+  @override
+  String get addTime => 'Uhrzeit';
+
+  @override
+  String timesLabel(String times) {
+    return '$times Uhr';
+  }
+
+  @override
+  String get startsOn => 'Beginn';
+
+  @override
+  String get endsOn => 'Ende';
+
+  @override
+  String get endsOnInvalid => 'Darf nicht vor dem Beginn liegen.';
+
+  @override
+  String get dueToday => 'Heute dran';
+
+  @override
+  String nextIntake(String date) {
+    return 'Nächstes Mal: $date';
+  }
+
+  @override
+  String get medicationEnded => 'Beendet';
+
+  @override
+  String get formTablet => 'Tablette';
+
+  @override
+  String get formCapsule => 'Kapsel';
+
+  @override
+  String get formDrops => 'Tropfen';
+
+  @override
+  String get formLiquid => 'Flüssigkeit';
+
+  @override
+  String get formPowder => 'Pulver';
+
+  @override
+  String get formPaste => 'Paste';
+
+  @override
+  String get formOintment => 'Salbe';
+
+  @override
+  String get formSpray => 'Spray';
+
+  @override
+  String get formSpotOn => 'Spot-on';
+
+  @override
+  String get formInjection => 'Injektion';
+
+  @override
+  String get formOther => 'Sonstiges';
+
+  @override
+  String get unitPiece => 'Stück';
+
+  @override
+  String get unitDrop => 'Tropfen';
+
+  @override
+  String get unitMilliliter => 'ml';
+
+  @override
+  String get unitMilligram => 'mg';
+
+  @override
+  String get unitGram => 'g';
+
+  @override
+  String unitApplication(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Anwendungen',
+      one: 'Anwendung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tablets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tabletten',
+      one: 'Tablette',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String capsules(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kapseln',
+      one: 'Kapsel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pipettes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pipetten',
+      one: 'Pipette',
+    );
+    return '$_temp0';
+  }
 }

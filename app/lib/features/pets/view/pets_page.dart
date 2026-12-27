@@ -5,11 +5,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/app_theme.dart';
 import '../../../core/calendar.dart';
 import '../../../core/page_width.dart';
+import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/loading_failed.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/pets_controller.dart';
 import '../model/pet.dart';
 import 'pet_form_page.dart';
 import 'pet_labels.dart';
+import 'pet_page.dart';
 import 'species_avatar.dart';
 
 class PetsPage extends ConsumerWidget {
@@ -54,7 +57,7 @@ class PetsPage extends ConsumerWidget {
                     const _AddPetCard(),
                   ],
                   AsyncValue(hasError: true, isLoading: false) => [
-                    const _LoadingFailed(),
+                    LoadingFailed(onRetry: () => ref.invalidate(petsProvider)),
                   ],
                   _ => const [
                     Padding(
@@ -121,8 +124,8 @@ class _PetCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final today = ref.watch(todayProvider)();
 
-    return _Card(
-      onTap: () => PetFormPage.open(context, pet: pet),
+    return AppCard(
+      onTap: () => PetPage.open(context, pet),
       child: Row(
         children: [
           SpeciesAvatar(pet.details.species),
@@ -165,7 +168,7 @@ class _AddPetCard extends StatelessWidget {
   const _AddPetCard();
 
   @override
-  Widget build(BuildContext context) => _Card(
+  Widget build(BuildContext context) => AppCard(
     onTap: () => PetFormPage.open(context),
     child: Row(
       children: [
@@ -186,27 +189,6 @@ class _AddPetCard extends StatelessWidget {
           ),
         ),
       ],
-    ),
-  );
-}
-
-class _Card extends StatelessWidget {
-  const _Card({required this.onTap, required this.child});
-
-  final VoidCallback onTap;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
-    child: Material(
-      color: AppColors.surface,
-      borderRadius: BorderRadius.circular(20),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(padding: const EdgeInsets.all(8), child: child),
-      ),
     ),
   );
 }
@@ -234,30 +216,6 @@ class _EmptyHint extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _LoadingFailed extends ConsumerWidget {
-  const _LoadingFailed();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          l10n.loadingFailed,
-          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
-        ),
-        const SizedBox(height: 16),
-        FilledButton(
-          onPressed: () => ref.invalidate(petsProvider),
-          child: Text(l10n.retry),
-        ),
-      ],
     );
   }
 }

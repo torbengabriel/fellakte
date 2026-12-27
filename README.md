@@ -134,7 +134,8 @@ database (`fellakte_tests`), which is separate from your own data and recreated 
 - [x] Reminders: due vaccinations and today's medication
 - [x] Weather for walks
 - [x] App: manage pets
-- [ ] App: vaccinations, medications, reminders
+- [x] App: vaccination record and medication plan
+- [ ] App: reminders, mark doses as given
 - [ ] App: weather
 
 ## Credits
