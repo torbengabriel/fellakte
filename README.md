@@ -18,22 +18,27 @@ You need Docker with Compose v2, and Make.
 
 ```sh
 make up
-curl http://localhost:8080/health   # Healthy
 ```
 
-Then start the app in the browser. This needs [Flutter](https://docs.flutter.dev/install) 3.50 or later:
+This starts the database, the API and the app. The first start takes a few minutes. Then open
+<http://localhost:3000>.
 
-```sh
-make app
-```
-
-For a phone or simulator, run `flutter run` in the `app` folder. A real phone cannot reach `localhost`,
-so pass the address of your computer: `flutter run --dart-define=API_URL=http://192.168.0.10:8080`.
+`make up` also prints an address for your phone. Open it in the same Wi-Fi, and use "Add to Home
+Screen" to keep it next to your other apps. There is no login yet, so only do this in a network you
+trust.
 
 Run `make` to list all commands. No Make? `docker compose up --build` works too.
 
-If port 8080 or 5432 is already in use, copy `.env.example` to `.env` and change
-`API_PORT` or `DB_PORT`.
+If port 3000, 8080 or 5432 is already in use, copy `.env.example` to `.env` and change
+`WEB_PORT`, `API_PORT` or `DB_PORT`.
+
+## Developing the app
+
+With [Flutter](https://docs.flutter.dev/install) 3.50 or later, `make app` runs the app in Chrome with
+hot reload.
+
+For a phone or simulator, run `flutter run` in the `app` folder. A real phone cannot reach `localhost`,
+so pass the address of your computer: `flutter run --dart-define=API_URL=http://192.168.0.10:8080`.
 
 ## API
 
