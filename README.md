@@ -5,10 +5,10 @@ A digital health record for your pets. "Fellakte" is German for "fur file".
 > Work in progress: features are added step by step, see the roadmap below.
 
 <p align="center">
-  <img src="docs/screenshots/overview.png" width="30%" alt="List of pets">
-  <img src="docs/screenshots/pet.png" width="30%" alt="Pet with medications and vaccinations">
-  <img src="docs/screenshots/medication.png" width="30%" alt="Form for a medication">
-  <img src="docs/screenshots/vaccination.png" width="30%" alt="Form for a vaccination">
+  <img src="docs/screenshots/overview.png" width="23%" alt="List of pets">
+  <img src="docs/screenshots/pet.png" width="23%" alt="Pet with medications and vaccinations">
+  <img src="docs/screenshots/medication.png" width="23%" alt="Form for a medication">
+  <img src="docs/screenshots/vaccination.png" width="23%" alt="Form for a vaccination">
 </p>
 
 ## Tech stack
