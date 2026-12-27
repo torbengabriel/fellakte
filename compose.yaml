@@ -28,6 +28,13 @@ services:
       db:
         condition: service_healthy
 
+  web:
+    build: ./app
+    ports:
+      - "${WEB_PORT:-3000}:80"
+    depends_on:
+      - api
+
   # Not part of "make up", started by "make test".
   tests:
     build:
