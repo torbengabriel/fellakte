@@ -4,6 +4,13 @@ A digital health record for your pets. "Fellakte" is German for "fur file".
 
 > Work in progress: features are added step by step, see the roadmap below.
 
+<p align="center">
+  <img src="docs/screenshots/overview.png" width="30%" alt="List of pets">
+  <img src="docs/screenshots/pet.png" width="30%" alt="Pet with medications and vaccinations">
+  <img src="docs/screenshots/medication.png" width="30%" alt="Form for a medication">
+  <img src="docs/screenshots/vaccinatiom.png" width="30%" alt="Form for a vaccination">
+</p>
+
 ## Tech stack
 
 - **Backend:** .NET 10, ASP.NET Core Minimal APIs, Entity Framework Core
