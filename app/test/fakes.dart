@@ -4,6 +4,8 @@ import 'package:fellakte/features/medications/data/medication_repository.dart';
 import 'package:fellakte/features/medications/model/medication.dart';
 import 'package:fellakte/features/pets/data/pet_repository.dart';
 import 'package:fellakte/features/pets/model/pet.dart';
+import 'package:fellakte/features/reminders/data/reminder_repository.dart';
+import 'package:fellakte/features/reminders/model/daily_reminders.dart';
 import 'package:fellakte/features/vaccinations/data/vaccination_repository.dart';
 import 'package:fellakte/features/vaccinations/model/vaccination.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,6 +17,7 @@ class TestApp {
   final pets = FakePetRepository();
   final vaccinations = FakeVaccinationRepository();
   final medications = FakeMedicationRepository();
+  final reminders = FakeReminderRepository();
 
   Future<void> pump(WidgetTester tester) async {
     await tester.binding.setSurfaceSize(const Size(400, 1200));
@@ -26,6 +29,7 @@ class TestApp {
           petRepositoryProvider.overrideWithValue(pets),
           vaccinationRepositoryProvider.overrideWithValue(vaccinations),
           medicationRepositoryProvider.overrideWithValue(medications),
+          reminderRepositoryProvider.overrideWithValue(reminders),
           todayProvider.overrideWithValue(() => DateTime(2026, 6, 15)),
         ],
         child: const FellakteApp(),
@@ -147,5 +151,48 @@ class FakeMedicationRepository
   Future<void> delete(String petId, String id) async {
     checkConnection();
     medications.removeWhere((item) => item.id == id);
+  }
+}
+
+class FakeReminderRepository with _Connection implements ReminderRepository {
+  List<DoseReminder> doses = [];
+  List<VaccinationReminder> vaccinations = [];
+
+  @override
+  Future<DailyReminders> today() async {
+    checkConnection();
+    return DailyReminders(
+      date: DateTime(2026, 6, 15),
+      doses: [...doses],
+      vaccinations: [...vaccinations],
+    );
+  }
+
+  @override
+  Future<void> markAsGiven(DoseReminder dose, DateTime date) =>
+      _setGivenAt(dose, DateTime(2026, 6, 15, 8, 3));
+
+  @override
+  Future<void> markAsOpen(DoseReminder dose, DateTime date) =>
+      _setGivenAt(dose, null);
+
+  Future<void> _setGivenAt(DoseReminder dose, DateTime? givenAt) async {
+    checkConnection();
+    doses = [
+      for (final item in doses)
+        item.medicationId == dose.medicationId && item.time == dose.time
+            ? DoseReminder(
+                petId: item.petId,
+                petName: item.petName,
+                medicationId: item.medicationId,
+                name: item.name,
+                form: item.form,
+                doseAmount: item.doseAmount,
+                doseUnit: item.doseUnit,
+                time: item.time,
+                givenAt: givenAt,
+              )
+            : item,
+    ];
   }
 }

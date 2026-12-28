@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/app_theme.dart';
-import 'features/pets/view/pets_page.dart';
+import 'home_page.dart';
 import 'l10n/app_localizations.dart';
 
 class FellakteApp extends StatelessWidget {
@@ -17,6 +17,6 @@ class FellakteApp extends StatelessWidget {
       ...GlobalMaterialLocalizations.delegates,
     ],
     supportedLocales: AppLocalizations.supportedLocales,
-    home: const PetsPage(),
+    home: const HomePage(),
   );
 }

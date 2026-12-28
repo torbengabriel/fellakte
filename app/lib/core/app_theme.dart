@@ -63,6 +63,21 @@ ThemeData buildAppTheme() {
         color: AppColors.text,
       ),
     ),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: AppColors.background,
+      indicatorColor: Colors.transparent,
+      iconTheme: WidgetStateProperty.resolveWith(
+        (states) => IconThemeData(color: _navigationColor(states)),
+      ),
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => TextStyle(
+          fontFamily: 'Inter',
+          fontSize: 13,
+          fontWeight: FontWeight.w600,
+          color: _navigationColor(states),
+        ),
+      ),
+    ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: const Size.fromHeight(56),
@@ -76,3 +91,8 @@ ThemeData buildAppTheme() {
     ),
   );
 }
+
+Color _navigationColor(Set<WidgetState> states) =>
+    states.contains(WidgetState.selected)
+    ? AppColors.primary
+    : AppColors.textMuted;

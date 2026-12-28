@@ -142,7 +142,7 @@ database (`fellakte_tests`), which is separate from your own data and recreated 
 - [x] Weather for walks
 - [x] App: manage pets
 - [x] App: vaccination record and medication plan
-- [ ] App: reminders, mark doses as given
+- [x] App: reminders, mark doses as given
 - [ ] App: weather
 
 ## Credits

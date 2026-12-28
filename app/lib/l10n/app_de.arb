@@ -210,5 +210,19 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pets": "Tiere",
+  "today": "Heute",
+  "vaccinations": "Impfungen",
+  "noDosesToday": "Heute stehen keine Medikamente an.",
+  "allDosesGiven": "Für heute ist alles gegeben.",
+  "givenAt": "Gegeben um {time} Uhr",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "givenToday": "Heute schon gegeben"
 }

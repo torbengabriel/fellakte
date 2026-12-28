@@ -28,8 +28,7 @@ extension MedicationLabels on AppLocalizations {
   };
 
   /// For example "1/4 Tablette" or "2,5 ml".
-  String doseLabel(MedicationDetails medication) {
-    final MedicationDetails(:doseAmount, :doseUnit, :form) = medication;
+  String doseLabel(double doseAmount, DoseUnit doseUnit, DosageForm form) {
     final amount = DoseAmount.format(
       doseAmount,
       asFraction: doseUnit == DoseUnit.piece,
