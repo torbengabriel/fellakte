@@ -684,6 +684,48 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'{count, plural, one{Pipette} other{Pipetten}}'**
   String pipettes(int count);
+
+  /// No description provided for @pets.
+  ///
+  /// In de, this message translates to:
+  /// **'Tiere'**
+  String get pets;
+
+  /// No description provided for @today.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute'**
+  String get today;
+
+  /// No description provided for @vaccinations.
+  ///
+  /// In de, this message translates to:
+  /// **'Impfungen'**
+  String get vaccinations;
+
+  /// No description provided for @noDosesToday.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute stehen keine Medikamente an.'**
+  String get noDosesToday;
+
+  /// No description provided for @allDosesGiven.
+  ///
+  /// In de, this message translates to:
+  /// **'Für heute ist alles gegeben.'**
+  String get allDosesGiven;
+
+  /// No description provided for @givenAt.
+  ///
+  /// In de, this message translates to:
+  /// **'Gegeben um {time} Uhr'**
+  String givenAt(String time);
+
+  /// No description provided for @givenToday.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute schon gegeben'**
+  String get givenToday;
 }
 
 class _AppLocalizationsDelegate

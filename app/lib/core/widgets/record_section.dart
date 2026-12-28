@@ -2,7 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app_theme.dart';
-import 'loading_failed.dart';
+import 'async_content.dart';
+import 'headings.dart';
 
 /// A titled list of records with a button to add one, e.g. all vaccinations.
 class RecordSection<T> extends StatelessWidget {
@@ -31,19 +32,7 @@ class RecordSection<T> extends StatelessWidget {
     children: [
       Row(
         children: [
-          Expanded(
-            child: Semantics(
-              header: true,
-              child: Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: -0.2,
-                ),
-              ),
-            ),
-          ),
+          Expanded(child: SectionHeading(title)),
           IconButton(
             onPressed: onAdd,
             tooltip: addLabel,
@@ -52,25 +41,18 @@ class RecordSection<T> extends StatelessWidget {
         ],
       ),
       const SizedBox(height: 8),
-      ...switch (records) {
-        AsyncValue(:final value?, hasError: false) => [
-          if (value.isEmpty)
+      AsyncContent(
+        value: records,
+        onRetry: onRetry,
+        builder: (records) => [
+          if (records.isEmpty)
             Text(
               emptyText,
               style: const TextStyle(fontSize: 15, color: AppColors.textMuted),
             ),
-          for (final record in value) itemBuilder(record),
+          for (final record in records) itemBuilder(record),
         ],
-        AsyncValue(hasError: true, isLoading: false) => [
-          LoadingFailed(onRetry: onRetry),
-        ],
-        _ => const [
-          Padding(
-            padding: EdgeInsets.all(24),
-            child: Center(child: CircularProgressIndicator()),
-          ),
-        ],
-      },
+      ),
     ],
   );
 }

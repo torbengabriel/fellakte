@@ -6,7 +6,8 @@ import '../../../core/app_theme.dart';
 import '../../../core/calendar.dart';
 import '../../../core/page_width.dart';
 import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/loading_failed.dart';
+import '../../../core/widgets/async_content.dart';
+import '../../../core/widgets/headings.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/pets_controller.dart';
 import '../model/pet.dart';
@@ -38,34 +39,17 @@ class PetsPage extends ConsumerWidget {
               children: [
                 const _Header(),
                 const SizedBox(height: 28),
-                Semantics(
-                  header: true,
-                  child: Text(
-                    l10n.myPets,
-                    style: const TextStyle(
-                      fontSize: 26,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.4,
-                    ),
-                  ),
-                ),
+                PageHeading(l10n.myPets),
                 const SizedBox(height: 16),
-                ...switch (pets) {
-                  AsyncValue(:final value?, hasError: false) => [
-                    if (value.isEmpty) const _EmptyHint(),
-                    for (final pet in value) _PetCard(pet),
+                AsyncContent(
+                  value: pets,
+                  onRetry: () => ref.invalidate(petsProvider),
+                  builder: (pets) => [
+                    if (pets.isEmpty) const _EmptyHint(),
+                    for (final pet in pets) _PetCard(pet),
                     const _AddPetCard(),
                   ],
-                  AsyncValue(hasError: true, isLoading: false) => [
-                    LoadingFailed(onRetry: () => ref.invalidate(petsProvider)),
-                  ],
-                  _ => const [
-                    Padding(
-                      padding: EdgeInsets.all(48),
-                      child: Center(child: CircularProgressIndicator()),
-                    ),
-                  ],
-                },
+                ),
               ],
             ),
           ),

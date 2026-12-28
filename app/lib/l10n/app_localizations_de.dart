@@ -385,4 +385,27 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pets => 'Tiere';
+
+  @override
+  String get today => 'Heute';
+
+  @override
+  String get vaccinations => 'Impfungen';
+
+  @override
+  String get noDosesToday => 'Heute stehen keine Medikamente an.';
+
+  @override
+  String get allDosesGiven => 'Für heute ist alles gegeben.';
+
+  @override
+  String givenAt(String time) {
+    return 'Gegeben um $time Uhr';
+  }
+
+  @override
+  String get givenToday => 'Heute schon gegeben';
 }

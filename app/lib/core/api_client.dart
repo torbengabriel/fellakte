@@ -49,8 +49,12 @@ class ApiClient {
     _client.post(_resolve(path), headers: _jsonHeaders, body: jsonEncode(body)),
   );
 
-  Future<void> put(String path, Object body) => _send(
-    _client.put(_resolve(path), headers: _jsonHeaders, body: jsonEncode(body)),
+  Future<void> put(String path, [Object? body]) => _send(
+    _client.put(
+      _resolve(path),
+      headers: _jsonHeaders,
+      body: body == null ? null : jsonEncode(body),
+    ),
   );
 
   Future<void> delete(String path) => _send(_client.delete(_resolve(path)));

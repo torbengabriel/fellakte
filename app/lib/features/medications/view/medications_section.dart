@@ -7,6 +7,7 @@ import '../../../core/calendar.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/record_section.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../reminders/data/reminders_controller.dart';
 import '../data/medications_controller.dart';
 import '../model/medication.dart';
 import 'medication_form_page.dart';
@@ -21,6 +22,7 @@ class MedicationsSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final today = ref.watch(todayProvider)();
+    final reminders = ref.watch(remindersProvider).value;
 
     return RecordSection<Medication>(
       title: l10n.medicationPlan,
@@ -32,6 +34,7 @@ class MedicationsSection extends ConsumerWidget {
       itemBuilder: (medication) => _MedicationCard(
         medication.details,
         today: today,
+        isDone: reminders?.isDone(medication.id) ?? false,
         onTap: () =>
             MedicationFormPage.open(context, petId, medication: medication),
       ),
@@ -43,18 +46,23 @@ class _MedicationCard extends StatelessWidget {
   const _MedicationCard(
     this.medication, {
     required this.today,
+    required this.isDone,
     required this.onTap,
   });
 
   final MedicationDetails medication;
   final DateTime today;
+
+  /// Whether all doses of today were given.
+  final bool isDone;
+
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final next = medication.nextIntakeDay(today);
-    final isToday = next == today;
+    final isDue = next == today && !isDone;
     const detailStyle = TextStyle(fontSize: 15, color: AppColors.textMuted);
 
     return AppCard(
@@ -69,19 +77,24 @@ class _MedicationCard extends StatelessWidget {
             style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
           ),
           Text(
-            l10n.doseLabel(medication),
+            l10n.doseLabel(
+              medication.doseAmount,
+              medication.doseUnit,
+              medication.form,
+            ),
             style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
           ),
           Text(l10n.scheduleLabel(medication), style: detailStyle),
           Text(
             switch (next) {
               null => l10n.medicationEnded,
-              _ when isToday => l10n.dueToday,
+              _ when isDue => l10n.dueToday,
+              _ when isDone => l10n.givenToday,
               final day => l10n.nextIntake(
                 DateFormat.MMMEd(l10n.localeName).format(day),
               ),
             },
-            style: isToday
+            style: isDue
                 ? detailStyle.copyWith(
                     color: AppColors.alert,
                     fontWeight: FontWeight.w600,

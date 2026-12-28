@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../reminders/data/reminders_controller.dart';
 import '../model/pet.dart';
 import 'pet_repository.dart';
 
@@ -16,16 +17,21 @@ class PetsController extends AsyncNotifier<List<Pet>> {
 
   Future<void> create(PetDetails details) async {
     await _repository.create(details);
-    ref.invalidateSelf();
+    _reload();
   }
 
   Future<void> edit(String id, PetDetails details) async {
     await _repository.update(id, details);
-    ref.invalidateSelf();
+    _reload();
   }
 
   Future<void> delete(String id) async {
     await _repository.delete(id);
+    _reload();
+  }
+
+  void _reload() {
     ref.invalidateSelf();
+    ref.invalidate(remindersProvider);
   }
 }
