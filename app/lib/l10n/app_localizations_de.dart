@@ -505,4 +505,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String precipitationProbability(String text, int percent) {
     return '$text ($percent %)';
   }
+
+  @override
+  String get changePhoto => 'Foto ändern';
+
+  @override
+  String get takePhoto => 'Foto aufnehmen';
+
+  @override
+  String get choosePhoto => 'Aus der Mediathek wählen';
+
+  @override
+  String get removePhoto => 'Foto entfernen';
+
+  @override
+  String get photoFailed =>
+      'Das hat mit dem Foto nicht geklappt. Bitte versuch es noch einmal.';
 }

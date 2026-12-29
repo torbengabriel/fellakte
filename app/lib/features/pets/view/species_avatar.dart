@@ -4,7 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../core/app_theme.dart';
 import '../model/species.dart';
 
-/// Shows the track of an animal, as long as there are no photos.
+/// Shows the track of an animal, for pets without a photo.
 class SpeciesAvatar extends StatelessWidget {
   const SpeciesAvatar(this.species, {super.key, this.size = 72});
 

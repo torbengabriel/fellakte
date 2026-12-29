@@ -34,6 +34,7 @@ builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadReq
 var timeZone = TimeZoneInfo.FindSystemTimeZoneById(builder.Configuration["TimeZone"] ?? "Europe/Berlin");
 builder.Services.AddSingleton<TimeProvider>(new ZonedTimeProvider(timeZone));
 builder.Services.AddScoped<IPetService, PetService>();
+builder.Services.AddScoped<IPetPhotoService, PetPhotoService>();
 builder.Services.AddScoped<IVaccinationService, VaccinationService>();
 builder.Services.AddScoped<IMedicationService, MedicationService>();
 builder.Services.AddScoped<IMedicationIntakeService, MedicationIntakeService>();
@@ -63,6 +64,7 @@ if (app.Environment.IsDevelopment())
 
 app.MapHealthChecks("/health");
 app.MapPetEndpoints();
+app.MapPetPhotoEndpoints();
 app.MapVaccinationEndpoints();
 app.MapMedicationEndpoints();
 app.MapMedicationIntakeEndpoints();

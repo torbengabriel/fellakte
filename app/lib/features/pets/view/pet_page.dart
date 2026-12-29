@@ -13,7 +13,7 @@ import '../data/pets_controller.dart';
 import '../model/pet.dart';
 import 'pet_form_page.dart';
 import 'pet_labels.dart';
-import 'species_avatar.dart';
+import 'pet_photo_button.dart';
 
 /// Everything about one pet.
 class PetPage extends ConsumerWidget {
@@ -59,7 +59,7 @@ class PetPage extends ConsumerWidget {
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
               children: [
-                _PetHeader(pet.details),
+                _PetHeader(pet),
                 const SizedBox(height: 28),
                 MedicationsSection(petId: id),
                 const SizedBox(height: 24),
@@ -76,7 +76,7 @@ class PetPage extends ConsumerWidget {
 class _PetHeader extends ConsumerWidget {
   const _PetHeader(this.pet);
 
-  final PetDetails pet;
+  final Pet pet;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -85,7 +85,7 @@ class _PetHeader extends ConsumerWidget {
 
     return Row(
       children: [
-        SpeciesAvatar(pet.species, size: 88),
+        PetPhotoButton(pet),
         const SizedBox(width: 16),
         Expanded(
           child: Column(
@@ -95,7 +95,7 @@ class _PetHeader extends ConsumerWidget {
               Semantics(
                 header: true,
                 child: Text(
-                  pet.name,
+                  pet.details.name,
                   style: const TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.w700,
@@ -104,10 +104,10 @@ class _PetHeader extends ConsumerWidget {
                 ),
               ),
               Text(
-                l10n.petSummary(pet, ref.watch(todayProvider)()),
+                l10n.petSummary(pet.details, ref.watch(todayProvider)()),
                 style: detailStyle,
               ),
-              if (pet.chipNumber case final number?)
+              if (pet.details.chipNumber case final number?)
                 Text(l10n.chipNumberLabel(number), style: detailStyle),
             ],
           ),

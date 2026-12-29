@@ -25,6 +25,9 @@ public sealed class Pet
 
     public string? ChipNumber { get; private set; }
 
+    /// <summary>The current photo, or <c>null</c> if there is none.</summary>
+    public Guid? PhotoId { get; private set; }
+
     public static Pet Create(PetDetails details, DateOnly today)
     {
         var pet = new Pet(Guid.CreateVersion7());
@@ -44,6 +47,15 @@ public sealed class Pet
         DateOfBirth = normalized.DateOfBirth;
         ChipNumber = normalized.ChipNumber;
     }
+
+    public PetPhoto ChangePhoto(byte[] content)
+    {
+        var photo = PetPhoto.Create(Id, content);
+        PhotoId = photo.Id;
+        return photo;
+    }
+
+    public void RemovePhoto() => PhotoId = null;
 
     private static PetDetails Normalize(PetDetails details) => details with
     {

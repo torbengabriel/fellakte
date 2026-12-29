@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:fellakte/core/api_client.dart';
 import 'package:fellakte/features/pets/data/pet_repository.dart';
@@ -75,6 +76,23 @@ void main() {
       'dateOfBirth': '2021-05-04',
       'chipNumber': null,
     });
+  });
+
+  test('photos have an address of their own', () async {
+    final repository = repositoryAnswering(200, {});
+    await repository.changePhoto('1', Uint8List.fromList([1, 2]));
+
+    expect(request.method, 'PUT');
+    expect(request.url.path, '/api/pets/1/photo');
+    expect(request.bodyBytes, [1, 2]);
+    const details = PetDetails(name: 'Peppy', species: Species.dog);
+    expect(
+      repository
+          .photoUrl(const Pet(id: '1', details: details, photoId: 'a'))
+          .toString(),
+      'http://localhost:8080/api/pets/1/photo/a',
+    );
+    expect(repository.photoUrl(const Pet(id: '1', details: details)), isNull);
   });
 
   test('delete accepts an empty answer', () async {

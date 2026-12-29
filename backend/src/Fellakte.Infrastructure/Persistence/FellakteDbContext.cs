@@ -8,6 +8,7 @@ namespace Fellakte.Infrastructure.Persistence;
 public sealed class FellakteDbContext(DbContextOptions<FellakteDbContext> options) : DbContext(options)
 {
     public DbSet<Pet> Pets => Set<Pet>();
+    public DbSet<PetPhoto> PetPhotos => Set<PetPhoto>();
     public DbSet<Medication> Medications => Set<Medication>();
     public DbSet<MedicationIntake> MedicationIntakes => Set<MedicationIntake>();
     public DbSet<Vaccination> Vaccinations => Set<Vaccination>();

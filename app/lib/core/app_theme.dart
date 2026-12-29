@@ -23,7 +23,8 @@ ThemeData buildAppTheme() {
     surface: AppColors.background,
     onSurface: AppColors.text,
     onSurfaceVariant: AppColors.textMuted,
-    // Dialogs and the date picker.
+    // Menus from below, dialogs and the date picker.
+    surfaceContainerLow: AppColors.background,
     surfaceContainerHigh: AppColors.background,
   );
   final radius = BorderRadius.circular(16);

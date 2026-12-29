@@ -60,6 +60,9 @@ so pass the address of your computer: `flutter run --dart-define=API_URL=http://
 The vaccination record and the medication plan of a pet work the same way under
 `/api/pets/{petId}/vaccinations` and `/api/pets/{petId}/medications`.
 
+To set the photo of a pet, `PUT` a JPEG, PNG or WebP picture of up to 5 MB to `/api/pets/{id}/photo`.
+It can then be loaded from `/api/pets/{id}/photo/{photoId}`.
+
 `GET /api/reminders` returns what matters today, for all pets: the doses that are due, and
 vaccinations that have expired or expire within 30 days. A booster replaces older vaccinations with
 the same vaccine.
@@ -145,6 +148,7 @@ database (`fellakte_tests`), which is separate from your own data and recreated 
 - [x] App: vaccination record and medication plan
 - [x] App: reminders, mark doses as given
 - [x] App: weather
+- [x] Photos of pets
 
 ## Credits
 

@@ -19,8 +19,9 @@ public sealed record PetResponse(
     Species Species,
     string? Breed,
     DateOnly? DateOfBirth,
-    string? ChipNumber)
+    string? ChipNumber,
+    Guid? PhotoId)
 {
     public static PetResponse From(Pet pet) =>
-        new(pet.Id, pet.Name, pet.Species, pet.Breed, pet.DateOfBirth, pet.ChipNumber);
+        new(pet.Id, pet.Name, pet.Species, pet.Breed, pet.DateOfBirth, pet.ChipNumber, pet.PhotoId);
 }

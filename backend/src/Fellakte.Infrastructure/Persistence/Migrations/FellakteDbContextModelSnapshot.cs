@@ -139,6 +139,10 @@ namespace Fellakte.Infrastructure.Persistence.Migrations
                         .HasColumnName("name")
                         .UseCollation("de-x-icu");
 
+                    b.Property<Guid?>("PhotoId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("photo_id");
+
                     b.Property<string>("Species")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -148,6 +152,34 @@ namespace Fellakte.Infrastructure.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("pets", (string)null);
+                });
+
+            modelBuilder.Entity("Fellakte.Domain.Pets.PetPhoto", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<byte[]>("Content")
+                        .IsRequired()
+                        .HasColumnType("bytea")
+                        .HasColumnName("content");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("content_type");
+
+                    b.Property<Guid>("PetId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("pet_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PetId");
+
+                    b.ToTable("pet_photos", (string)null);
                 });
 
             modelBuilder.Entity("Fellakte.Domain.Vaccinations.Vaccination", b =>
@@ -205,6 +237,15 @@ namespace Fellakte.Infrastructure.Persistence.Migrations
                     b.HasOne("Fellakte.Domain.Medications.Medication", null)
                         .WithMany()
                         .HasForeignKey("MedicationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Fellakte.Domain.Pets.PetPhoto", b =>
+                {
+                    b.HasOne("Fellakte.Domain.Pets.Pet", null)
+                        .WithMany()
+                        .HasForeignKey("PetId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

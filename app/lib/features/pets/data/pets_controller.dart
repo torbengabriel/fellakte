@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../reminders/data/reminders_controller.dart';
@@ -28,6 +30,16 @@ class PetsController extends AsyncNotifier<List<Pet>> {
   Future<void> delete(String id) async {
     await _repository.delete(id);
     _reload();
+  }
+
+  Future<void> changePhoto(String id, Uint8List photo) async {
+    await _repository.changePhoto(id, photo);
+    ref.invalidateSelf();
+  }
+
+  Future<void> removePhoto(String id) async {
+    await _repository.removePhoto(id);
+    ref.invalidateSelf();
   }
 
   void _reload() {
