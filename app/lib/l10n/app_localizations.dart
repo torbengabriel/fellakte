@@ -900,6 +900,36 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'{text} ({percent} %)'**
   String precipitationProbability(String text, int percent);
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In de, this message translates to:
+  /// **'Foto ändern'**
+  String get changePhoto;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In de, this message translates to:
+  /// **'Foto aufnehmen'**
+  String get takePhoto;
+
+  /// No description provided for @choosePhoto.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus der Mediathek wählen'**
+  String get choosePhoto;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In de, this message translates to:
+  /// **'Foto entfernen'**
+  String get removePhoto;
+
+  /// No description provided for @photoFailed.
+  ///
+  /// In de, this message translates to:
+  /// **'Das hat mit dem Foto nicht geklappt. Bitte versuch es noch einmal.'**
+  String get photoFailed;
 }
 
 class _AppLocalizationsDelegate

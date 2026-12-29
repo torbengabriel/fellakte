@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api_client.dart';
@@ -12,6 +14,11 @@ abstract interface class PetRepository {
   Future<void> create(PetDetails details);
   Future<void> update(String id, PetDetails details);
   Future<void> delete(String id);
+
+  /// Where to load the photo from, or null if the pet has none.
+  Uri? photoUrl(Pet pet);
+  Future<void> changePhoto(String id, Uint8List photo);
+  Future<void> removePhoto(String id);
 }
 
 class ApiPetRepository implements PetRepository {
@@ -38,4 +45,17 @@ class ApiPetRepository implements PetRepository {
 
   @override
   Future<void> delete(String id) => _api.delete('$_path/$id');
+
+  @override
+  Uri? photoUrl(Pet pet) => switch (pet.photoId) {
+    final photoId? => _api.resolve('$_path/${pet.id}/photo/$photoId'),
+    null => null,
+  };
+
+  @override
+  Future<void> changePhoto(String id, Uint8List photo) =>
+      _api.putBytes('$_path/$id/photo', photo);
+
+  @override
+  Future<void> removePhoto(String id) => _api.delete('$_path/$id/photo');
 }

@@ -13,10 +13,10 @@ import '../../weather/data/weather_repository.dart';
 import '../../weather/view/weather_card.dart';
 import '../data/pets_controller.dart';
 import '../model/pet.dart';
+import 'pet_avatar.dart';
 import 'pet_form_page.dart';
 import 'pet_labels.dart';
 import 'pet_page.dart';
-import 'species_avatar.dart';
 
 class PetsPage extends ConsumerWidget {
   const PetsPage({super.key});
@@ -116,7 +116,7 @@ class _PetCard extends ConsumerWidget {
       onTap: () => PetPage.open(context, pet),
       child: Row(
         children: [
-          SpeciesAvatar(pet.details.species),
+          PetAvatar(pet),
           const SizedBox(width: 16),
           Expanded(
             child: Column(

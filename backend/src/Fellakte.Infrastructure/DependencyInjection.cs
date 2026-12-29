@@ -32,6 +32,7 @@ public static class DependencyInjection
 
         services.AddHealthChecks().AddDbContextCheck<FellakteDbContext>("database");
         services.AddScoped<IPetRepository, PetRepository>();
+        services.AddScoped<IPetPhotoRepository, PetPhotoRepository>();
         services.AddScoped<IVaccinationRepository, VaccinationRepository>();
         services.AddScoped<IMedicationRepository, MedicationRepository>();
         services.AddScoped<IMedicationIntakeRepository, MedicationIntakeRepository>();

@@ -31,10 +31,11 @@ class PetDetails {
 
 /// A pet as stored by the backend.
 class Pet {
-  const Pet({required this.id, required this.details});
+  const Pet({required this.id, required this.details, this.photoId});
 
   factory Pet.fromJson(Map<String, Object?> json) => Pet(
     id: json['id']! as String,
+    photoId: json['photoId'] as String?,
     details: PetDetails(
       name: json['name']! as String,
       species: Species.fromApi(json['species']! as String),
@@ -46,4 +47,7 @@ class Pet {
 
   final String id;
   final PetDetails details;
+
+  /// Changes with every new photo. Null if there is none.
+  final String? photoId;
 }

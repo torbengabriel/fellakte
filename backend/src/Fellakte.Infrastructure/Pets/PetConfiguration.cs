@@ -28,5 +28,6 @@ internal sealed class PetConfiguration : IEntityTypeConfiguration<Pet>
         builder.Property(pet => pet.Breed).HasColumnName("breed").HasMaxLength(Pet.MaxBreedLength);
         builder.Property(pet => pet.DateOfBirth).HasColumnName("date_of_birth");
         builder.Property(pet => pet.ChipNumber).HasColumnName("chip_number").HasMaxLength(Pet.ChipNumberLength);
+        builder.Property(pet => pet.PhotoId).HasColumnName("photo_id");
     }
 }

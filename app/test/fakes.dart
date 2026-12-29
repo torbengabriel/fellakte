@@ -1,8 +1,11 @@
+import 'dart:typed_data';
+
 import 'package:fellakte/app.dart';
 import 'package:fellakte/core/calendar.dart';
 import 'package:fellakte/features/medications/data/medication_repository.dart';
 import 'package:fellakte/features/medications/model/medication.dart';
 import 'package:fellakte/features/pets/data/pet_repository.dart';
+import 'package:fellakte/features/pets/data/photo_picker.dart';
 import 'package:fellakte/features/pets/model/pet.dart';
 import 'package:fellakte/features/reminders/data/reminder_repository.dart';
 import 'package:fellakte/features/reminders/model/daily_reminders.dart';
@@ -20,6 +23,7 @@ import 'package:material_ui/material_ui.dart';
 /// The app with everything kept in memory. It is June 15, 2026, 12:20.
 class TestApp {
   final pets = FakePetRepository();
+  final photoPicker = FakePhotoPicker();
   final vaccinations = FakeVaccinationRepository();
   final medications = FakeMedicationRepository();
   final reminders = FakeReminderRepository();
@@ -34,6 +38,7 @@ class TestApp {
         retry: (_, _) => null,
         overrides: [
           petRepositoryProvider.overrideWithValue(pets),
+          photoPickerProvider.overrideWithValue(photoPicker),
           vaccinationRepositoryProvider.overrideWithValue(vaccinations),
           medicationRepositoryProvider.overrideWithValue(medications),
           reminderRepositoryProvider.overrideWithValue(reminders),
@@ -79,7 +84,9 @@ class FakePetRepository with _Connection implements PetRepository {
     checkConnection();
     pets = [
       for (final pet in pets)
-        pet.id == id ? Pet(id: id, details: details) : pet,
+        pet.id == id
+            ? Pet(id: id, details: details, photoId: pet.photoId)
+            : pet,
     ];
   }
 
@@ -87,6 +94,27 @@ class FakePetRepository with _Connection implements PetRepository {
   Future<void> delete(String id) async {
     checkConnection();
     pets.removeWhere((pet) => pet.id == id);
+  }
+
+  @override
+  Uri? photoUrl(Pet pet) =>
+      pet.photoId == null ? null : Uri.parse('http://test/${pet.photoId}');
+
+  @override
+  Future<void> changePhoto(String id, Uint8List photo) async =>
+      _setPhotoId(id, 'photo-${photo.length}');
+
+  @override
+  Future<void> removePhoto(String id) async => _setPhotoId(id, null);
+
+  void _setPhotoId(String id, String? photoId) {
+    checkConnection();
+    pets = [
+      for (final pet in pets)
+        pet.id == id
+            ? Pet(id: id, details: pet.details, photoId: photoId)
+            : pet,
+    ];
   }
 }
 
@@ -247,4 +275,16 @@ class FakeWeatherSettingsStore implements WeatherSettingsStore {
 
   @override
   Future<void> save(WeatherSettings settings) async => this.settings = settings;
+}
+
+class FakePhotoPicker implements PhotoPicker {
+  /// The next picture. Null stands for a user who cancels.
+  Uint8List? photo;
+  PhotoSource? lastSource;
+
+  @override
+  Future<Uint8List?> pick(PhotoSource source) async {
+    lastSource = source;
+    return photo;
+  }
 }

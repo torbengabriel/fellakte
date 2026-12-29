@@ -43,23 +43,33 @@ class ApiClient {
   final http.Client _client;
   final Uri _baseUrl;
 
-  Future<Object?> get(String path) => _send(_client.get(_resolve(path)));
+  Future<Object?> get(String path) => _send(_client.get(resolve(path)));
 
   Future<void> post(String path, Object body) => _send(
-    _client.post(_resolve(path), headers: _jsonHeaders, body: jsonEncode(body)),
+    _client.post(resolve(path), headers: _jsonHeaders, body: jsonEncode(body)),
   );
 
   Future<void> put(String path, [Object? body]) => _send(
     _client.put(
-      _resolve(path),
+      resolve(path),
       headers: _jsonHeaders,
       body: body == null ? null : jsonEncode(body),
     ),
   );
 
-  Future<void> delete(String path) => _send(_client.delete(_resolve(path)));
+  /// Sends a file, not JSON.
+  Future<void> putBytes(String path, Uint8List bytes) => _send(
+    _client.put(
+      resolve(path),
+      headers: const {'Content-Type': 'application/octet-stream'},
+      body: bytes,
+    ),
+  );
 
-  Uri _resolve(String path) => _baseUrl.resolve(path);
+  Future<void> delete(String path) => _send(_client.delete(resolve(path)));
+
+  /// The full address, e.g. to show a picture.
+  Uri resolve(String path) => _baseUrl.resolve(path);
 
   Future<Object?> _send(Future<http.Response> request) async {
     final response = await request.timeout(_timeout);
