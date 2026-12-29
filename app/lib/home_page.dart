@@ -6,6 +6,8 @@ import 'core/app_theme.dart';
 import 'features/pets/view/pets_page.dart';
 import 'features/reminders/data/reminders_controller.dart';
 import 'features/reminders/view/reminders_page.dart';
+import 'features/settings/view/settings_page.dart';
+import 'features/weather/data/weather_repository.dart';
 import 'l10n/app_localizations.dart';
 
 /// The main pages with the navigation bar below.
@@ -25,7 +27,10 @@ class _HomePageState extends ConsumerState<HomePage> {
     super.initState();
     // It may be another day by now, or somebody else gave a dose.
     _lifecycle = AppLifecycleListener(
-      onResume: () => ref.invalidate(remindersProvider),
+      onResume: () {
+        ref.invalidate(remindersProvider);
+        ref.invalidate(weatherProvider);
+      },
     );
   }
 
@@ -43,7 +48,7 @@ class _HomePageState extends ConsumerState<HomePage> {
     return Scaffold(
       body: IndexedStack(
         index: _index,
-        children: const [PetsPage(), RemindersPage()],
+        children: const [PetsPage(), RemindersPage(), SettingsPage()],
       ),
       bottomNavigationBar: DecoratedBox(
         decoration: const BoxDecoration(
@@ -65,6 +70,10 @@ class _HomePageState extends ConsumerState<HomePage> {
                 child: const Icon(Icons.medication_outlined),
               ),
               label: l10n.medicationPlan,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.settings_outlined),
+              label: l10n.settings,
             ),
           ],
         ),

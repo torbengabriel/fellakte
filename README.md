@@ -70,6 +70,7 @@ To mark a dose as given, `PUT` to `/api/pets/{petId}/medications/{id}/intakes/20
 `GET /api/weather?latitude=50.94&longitude=6.96` returns the current weather and when it will rain or
 snow within the next 24 hours, for the next walk. The feature is optional: without this call, no
 location leaves the app. Coordinates are rounded to about one kilometer.
+`GET /api/weather/places?name=Köln` finds the coordinates of a place.
 
 ```sh
 curl http://localhost:8080/api/pets \
@@ -143,11 +144,12 @@ database (`fellakte_tests`), which is separate from your own data and recreated 
 - [x] App: manage pets
 - [x] App: vaccination record and medication plan
 - [x] App: reminders, mark doses as given
-- [ ] App: weather
+- [x] App: weather
 
 ## Credits
 
 Weather data by [Open-Meteo.com](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 The free service is for non-commercial use.
+Place names by [GeoNames](https://www.geonames.org/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 
 The app uses the font [Inter](https://rsms.me/inter/) ([SIL Open Font License](app/assets/fonts/OFL.txt)).

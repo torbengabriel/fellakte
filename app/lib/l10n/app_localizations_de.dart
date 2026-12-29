@@ -408,4 +408,101 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get givenToday => 'Heute schon gegeben';
+
+  @override
+  String get settings => 'Einstellungen';
+
+  @override
+  String get about => 'Über Fellakte';
+
+  @override
+  String get licenses => 'Lizenzen';
+
+  @override
+  String get weather => 'Wetter';
+
+  @override
+  String get showWeather => 'Wetter auf der Startseite';
+
+  @override
+  String get showWeatherHint => 'Praktisch für die Gassirunde';
+
+  @override
+  String get place => 'Ort';
+
+  @override
+  String get choosePlace => 'Ort wählen';
+
+  @override
+  String get placeName => 'Ort oder Postleitzahl';
+
+  @override
+  String get search => 'Suchen';
+
+  @override
+  String get noPlaces => 'Keinen Ort mit diesem Namen gefunden.';
+
+  @override
+  String get weatherPrivacy =>
+      'Der ungefähre Ort wird nur an Open-Meteo gesendet, solange das Wetter eingeschaltet ist.';
+
+  @override
+  String get weatherSource =>
+      'Wetterdaten: Open-Meteo.com (CC BY 4.0). Ortsnamen: GeoNames.org (CC BY 4.0).';
+
+  @override
+  String get weatherLoading => 'Wetter wird geladen …';
+
+  @override
+  String get weatherUnavailable => 'Wetter gerade nicht verfügbar';
+
+  @override
+  String get staysDry => 'Bleibt in den nächsten 24 Stunden trocken';
+
+  @override
+  String get weatherClear => 'Klar';
+
+  @override
+  String get weatherPartlyCloudy => 'Leicht bewölkt';
+
+  @override
+  String get weatherCloudy => 'Bewölkt';
+
+  @override
+  String get weatherFog => 'Nebel';
+
+  @override
+  String get weatherDrizzle => 'Nieselregen';
+
+  @override
+  String get weatherRain => 'Regen';
+
+  @override
+  String get weatherFreezingRain => 'Gefrierender Regen';
+
+  @override
+  String get weatherSnow => 'Schnee';
+
+  @override
+  String get weatherThunderstorm => 'Gewitter';
+
+  @override
+  String precipitationUntil(String kind, String end) {
+    return '$kind bis $end Uhr';
+  }
+
+  @override
+  String precipitationToday(String kind, String start, String end) {
+    return '$kind $start–$end Uhr';
+  }
+
+  @override
+  String precipitationTomorrow(String kind, String start, String end) {
+    return '$kind morgen $start–$end Uhr';
+  }
+
+  @override
+  String precipitationProbability(String text, int percent) {
+    return '$text ($percent %)';
+  }
 }

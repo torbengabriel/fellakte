@@ -42,11 +42,19 @@ public static class DependencyInjection
 
     private static IServiceCollection AddWeather(this IServiceCollection services)
     {
+        var timeout = TimeSpan.FromSeconds(5);
+
+        services.AddHttpClient<IPlaceProvider, OpenMeteoPlaceProvider>(http =>
+        {
+            http.BaseAddress = new Uri("https://geocoding-api.open-meteo.com/");
+            http.Timeout = timeout;
+        });
+
         services.AddMemoryCache();
         services.AddHttpClient<OpenMeteoWeatherProvider>(http =>
         {
             http.BaseAddress = new Uri("https://api.open-meteo.com/");
-            http.Timeout = TimeSpan.FromSeconds(5);
+            http.Timeout = timeout;
         });
         services.AddTransient<IWeatherProvider>(provider => new CachingWeatherProvider(
             provider.GetRequiredService<OpenMeteoWeatherProvider>(),

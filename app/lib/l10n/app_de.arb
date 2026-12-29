@@ -224,5 +224,80 @@
       }
     }
   },
-  "givenToday": "Heute schon gegeben"
+  "givenToday": "Heute schon gegeben",
+  "settings": "Einstellungen",
+  "about": "Über Fellakte",
+  "licenses": "Lizenzen",
+  "weather": "Wetter",
+  "showWeather": "Wetter auf der Startseite",
+  "showWeatherHint": "Praktisch für die Gassirunde",
+  "place": "Ort",
+  "choosePlace": "Ort wählen",
+  "placeName": "Ort oder Postleitzahl",
+  "search": "Suchen",
+  "noPlaces": "Keinen Ort mit diesem Namen gefunden.",
+  "weatherPrivacy": "Der ungefähre Ort wird nur an Open-Meteo gesendet, solange das Wetter eingeschaltet ist.",
+  "weatherSource": "Wetterdaten: Open-Meteo.com (CC BY 4.0). Ortsnamen: GeoNames.org (CC BY 4.0).",
+  "weatherLoading": "Wetter wird geladen …",
+  "weatherUnavailable": "Wetter gerade nicht verfügbar",
+  "staysDry": "Bleibt in den nächsten 24 Stunden trocken",
+  "weatherClear": "Klar",
+  "weatherPartlyCloudy": "Leicht bewölkt",
+  "weatherCloudy": "Bewölkt",
+  "weatherFog": "Nebel",
+  "weatherDrizzle": "Nieselregen",
+  "weatherRain": "Regen",
+  "weatherFreezingRain": "Gefrierender Regen",
+  "weatherSnow": "Schnee",
+  "weatherThunderstorm": "Gewitter",
+  "precipitationUntil": "{kind} bis {end} Uhr",
+  "@precipitationUntil": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "precipitationToday": "{kind} {start}–{end} Uhr",
+  "@precipitationToday": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "precipitationTomorrow": "{kind} morgen {start}–{end} Uhr",
+  "@precipitationTomorrow": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "precipitationProbability": "{text} ({percent} %)",
+  "@precipitationProbability": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  }
 }
