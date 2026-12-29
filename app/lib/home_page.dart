@@ -3,6 +3,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/app_theme.dart';
+import 'features/appointments/data/appointments_provider.dart';
+import 'features/appointments/view/appointments_page.dart';
+import 'features/pets/data/pets_controller.dart';
 import 'features/pets/view/pets_page.dart';
 import 'features/reminders/data/reminders_controller.dart';
 import 'features/reminders/view/reminders_page.dart';
@@ -25,10 +28,12 @@ class _HomePageState extends ConsumerState<HomePage> {
   @override
   void initState() {
     super.initState();
-    // It may be another day by now, or somebody else gave a dose.
+    // It may be another day by now, or somebody else changed something.
     _lifecycle = AppLifecycleListener(
       onResume: () {
+        ref.invalidate(petsProvider);
         ref.invalidate(remindersProvider);
+        ref.invalidate(appointmentsProvider);
         ref.invalidate(weatherProvider);
       },
     );
@@ -48,7 +53,12 @@ class _HomePageState extends ConsumerState<HomePage> {
     return Scaffold(
       body: IndexedStack(
         index: _index,
-        children: const [PetsPage(), RemindersPage(), SettingsPage()],
+        children: const [
+          PetsPage(),
+          RemindersPage(),
+          AppointmentsPage(),
+          SettingsPage(),
+        ],
       ),
       bottomNavigationBar: DecoratedBox(
         decoration: const BoxDecoration(
@@ -70,6 +80,10 @@ class _HomePageState extends ConsumerState<HomePage> {
                 child: const Icon(Icons.medication_outlined),
               ),
               label: l10n.medicationPlan,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.calendar_month_outlined),
+              label: l10n.appointments,
             ),
             NavigationDestination(
               icon: const Icon(Icons.settings_outlined),

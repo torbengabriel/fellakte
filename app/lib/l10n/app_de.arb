@@ -31,7 +31,7 @@
       }
     }
   },
-  "deletePetMessage": "Impfpass und Medikamentenplan werden auch gelöscht. Das lässt sich nicht rückgängig machen.",
+  "deletePetMessage": "Impfpass, Medikamentenplan und Termine werden auch gelöscht. Das lässt sich nicht rückgängig machen.",
   "ageYears": "{count, plural, one{1 Jahr} other{{count} Jahre}}",
   "@ageYears": {
     "placeholders": {
@@ -304,5 +304,37 @@
   "takePhoto": "Foto aufnehmen",
   "choosePhoto": "Aus der Mediathek wählen",
   "removePhoto": "Foto entfernen",
-  "photoFailed": "Das hat mit dem Foto nicht geklappt. Bitte versuch es noch einmal."
+  "photoFailed": "Das hat mit dem Foto nicht geklappt. Bitte versuch es noch einmal.",
+  "appointments": "Termine",
+  "vetAppointments": "Arzttermine",
+  "addAppointment": "Termin hinzufügen",
+  "editAppointment": "Termin bearbeiten",
+  "noAppointments": "Keine Termine eingetragen.",
+  "noUpcomingAppointments": "Keine Termine geplant.",
+  "noAppointmentsOnDay": "Keine Termine an diesem Tag.",
+  "addPetFirst": "Leg zuerst ein Tier an, dann kannst du Termine eintragen.",
+  "upcoming": "Bevorstehend",
+  "past": "Vergangen",
+  "hasAppointments": "mit Termin",
+  "previousMonth": "Voriger Monat",
+  "nextMonth": "Nächster Monat",
+  "pet": "Tier",
+  "petRequired": "Bitte wähl ein Tier.",
+  "reason": "Grund",
+  "reasonRequired": "Bitte gib an, worum es geht.",
+  "date": "Datum",
+  "time": "Uhrzeit",
+  "notes": "Notizen",
+  "photos": "Bilder",
+  "addPhoto": "Bild hinzufügen",
+  "showPhoto": "Bild ansehen",
+  "photoCount": "{count, plural, one{1 Bild} other{{count} Bilder}}",
+  "@photoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteAppointmentMessage": "Notizen und Bilder werden auch gelöscht. Das lässt sich nicht rückgängig machen."
 }

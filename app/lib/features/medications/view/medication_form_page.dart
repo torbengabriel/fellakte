@@ -7,6 +7,7 @@ import '../../../core/widgets/choice_input.dart';
 import '../../../core/widgets/date_input.dart';
 import '../../../core/widgets/record_form_page.dart';
 import '../../../core/widgets/single_line_input.dart';
+import '../../../core/widgets/time_input.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/medications_controller.dart';
 import '../model/dosage.dart';
@@ -264,14 +265,8 @@ class _TimesInput extends StatelessWidget {
   }
 
   Future<void> _add(BuildContext context) async {
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: const TimeOfDay(hour: 8, minute: 0),
-    );
-    if (picked != null) {
-      final time =
-          '${picked.hour.toString().padLeft(2, '0')}:'
-          '${picked.minute.toString().padLeft(2, '0')}';
+    final time = await pickTime(context);
+    if (time != null) {
       onChanged({...times, time}.toList()..sort());
     }
   }

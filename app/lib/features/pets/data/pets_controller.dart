@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../appointments/data/appointments_provider.dart';
 import '../../reminders/data/reminders_controller.dart';
 import '../model/pet.dart';
 import 'pet_repository.dart';
@@ -29,6 +30,7 @@ class PetsController extends AsyncNotifier<List<Pet>> {
 
   Future<void> delete(String id) async {
     await _repository.delete(id);
+    ref.invalidate(appointmentsProvider);
     _reload();
   }
 

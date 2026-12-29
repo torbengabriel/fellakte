@@ -73,7 +73,7 @@ ThemeData buildAppTheme() {
       labelTextStyle: WidgetStateProperty.resolveWith(
         (states) => TextStyle(
           fontFamily: 'Inter',
-          fontSize: 13,
+          fontSize: 12,
           fontWeight: FontWeight.w600,
           color: _navigationColor(states),
         ),

@@ -1,8 +1,10 @@
+using Fellakte.Application.Appointments;
 using Fellakte.Application.Medications;
 using Fellakte.Application.Pets;
 using Fellakte.Application.Reminders;
 using Fellakte.Application.Vaccinations;
 using Fellakte.Application.Weather;
+using Fellakte.Infrastructure.Appointments;
 using Fellakte.Infrastructure.Medications;
 using Fellakte.Infrastructure.Persistence;
 using Fellakte.Infrastructure.Pets;
@@ -33,6 +35,8 @@ public static class DependencyInjection
         services.AddHealthChecks().AddDbContextCheck<FellakteDbContext>("database");
         services.AddScoped<IPetRepository, PetRepository>();
         services.AddScoped<IPetPhotoRepository, PetPhotoRepository>();
+        services.AddScoped<IAppointmentRepository, AppointmentRepository>();
+        services.AddScoped<IAppointmentPhotoRepository, AppointmentPhotoRepository>();
         services.AddScoped<IVaccinationRepository, VaccinationRepository>();
         services.AddScoped<IMedicationRepository, MedicationRepository>();
         services.AddScoped<IMedicationIntakeRepository, MedicationIntakeRepository>();

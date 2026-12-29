@@ -38,14 +38,19 @@ class ApiClient {
   const ApiClient(this._client, this._baseUrl);
 
   static const _timeout = Duration(seconds: 10);
+
+  /// Pictures take longer, above all with a weak mobile connection.
+  static const _uploadTimeout = Duration(minutes: 1);
   static const _jsonHeaders = {'Content-Type': 'application/json'};
+  static const _fileHeaders = {'Content-Type': 'application/octet-stream'};
 
   final http.Client _client;
   final Uri _baseUrl;
 
   Future<Object?> get(String path) => _send(_client.get(resolve(path)));
 
-  Future<void> post(String path, Object body) => _send(
+  /// Returns what the server says about the new record.
+  Future<Object?> post(String path, Object body) => _send(
     _client.post(resolve(path), headers: _jsonHeaders, body: jsonEncode(body)),
   );
 
@@ -58,12 +63,15 @@ class ApiClient {
   );
 
   /// Sends a file, not JSON.
+  Future<Object?> postBytes(String path, Uint8List bytes) => _send(
+    _client.post(resolve(path), headers: _fileHeaders, body: bytes),
+    timeout: _uploadTimeout,
+  );
+
+  /// Sends a file, not JSON.
   Future<void> putBytes(String path, Uint8List bytes) => _send(
-    _client.put(
-      resolve(path),
-      headers: const {'Content-Type': 'application/octet-stream'},
-      body: bytes,
-    ),
+    _client.put(resolve(path), headers: _fileHeaders, body: bytes),
+    timeout: _uploadTimeout,
   );
 
   Future<void> delete(String path) => _send(_client.delete(resolve(path)));
@@ -71,8 +79,11 @@ class ApiClient {
   /// The full address, e.g. to show a picture.
   Uri resolve(String path) => _baseUrl.resolve(path);
 
-  Future<Object?> _send(Future<http.Response> request) async {
-    final response = await request.timeout(_timeout);
+  Future<Object?> _send(
+    Future<http.Response> request, {
+    Duration timeout = _timeout,
+  }) async {
+    final response = await request.timeout(timeout);
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw ApiException(response.statusCode);
     }
