@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:fellakte/app.dart';
 import 'package:fellakte/core/calendar.dart';
+import 'package:fellakte/features/appointments/data/appointment_repository.dart';
+import 'package:fellakte/features/appointments/model/appointment.dart';
 import 'package:fellakte/features/medications/data/medication_repository.dart';
 import 'package:fellakte/features/medications/model/medication.dart';
 import 'package:fellakte/features/pets/data/pet_repository.dart';
@@ -27,6 +29,7 @@ class TestApp {
   final vaccinations = FakeVaccinationRepository();
   final medications = FakeMedicationRepository();
   final reminders = FakeReminderRepository();
+  final appointments = FakeAppointmentRepository();
   final weather = FakeWeatherRepository();
   final weatherSettings = FakeWeatherSettingsStore();
 
@@ -42,6 +45,7 @@ class TestApp {
           vaccinationRepositoryProvider.overrideWithValue(vaccinations),
           medicationRepositoryProvider.overrideWithValue(medications),
           reminderRepositoryProvider.overrideWithValue(reminders),
+          appointmentRepositoryProvider.overrideWithValue(appointments),
           weatherRepositoryProvider.overrideWithValue(weather),
           weatherSettingsStoreProvider.overrideWithValue(weatherSettings),
           nowProvider.overrideWithValue(() => DateTime(2026, 6, 15, 12, 20)),
@@ -283,8 +287,90 @@ class FakePhotoPicker implements PhotoPicker {
   PhotoSource? lastSource;
 
   @override
-  Future<Uint8List?> pick(PhotoSource source) async {
+  Future<Uint8List?> pick(PhotoSource source, {required double maxSize}) async {
     lastSource = source;
     return photo;
+  }
+}
+
+class FakeAppointmentRepository
+    with _Connection
+    implements AppointmentRepository {
+  List<Appointment> appointments = [];
+
+  /// Lets only the upload of photos fail.
+  bool photosFail = false;
+
+  int _photos = 0;
+
+  @override
+  Future<List<Appointment>> list() async {
+    checkConnection();
+    return [...appointments]
+      ..sort((a, b) => a.details.date.compareTo(b.details.date));
+  }
+
+  @override
+  Future<Appointment> create(String petId, AppointmentDetails details) async {
+    checkConnection();
+    final appointment = Appointment(
+      id: 'new-${appointments.length}',
+      petId: petId,
+      details: details,
+    );
+    appointments.add(appointment);
+    return appointment;
+  }
+
+  @override
+  Future<void> update(Appointment appointment, AppointmentDetails details) =>
+      _replace(appointment, details: details);
+
+  @override
+  Future<void> delete(Appointment appointment) async {
+    checkConnection();
+    appointments.removeWhere((item) => item.id == appointment.id);
+  }
+
+  @override
+  Uri photoUrl(Appointment appointment, String photoId) =>
+      Uri.parse('http://test/$photoId');
+
+  @override
+  Future<String> addPhoto(Appointment appointment, Uint8List photo) async {
+    if (photosFail) {
+      throw Exception('upload failed');
+    }
+    final id = 'photo-${_photos++}';
+    await _replace(appointment, addPhotoId: id);
+    return id;
+  }
+
+  @override
+  Future<void> deletePhoto(Appointment appointment, String photoId) =>
+      _replace(appointment, removePhotoId: photoId);
+
+  Future<void> _replace(
+    Appointment appointment, {
+    AppointmentDetails? details,
+    String? addPhotoId,
+    String? removePhotoId,
+  }) async {
+    checkConnection();
+    appointments = [
+      for (final item in appointments)
+        item.id == appointment.id
+            ? Appointment(
+                id: item.id,
+                petId: item.petId,
+                details: details ?? item.details,
+                photoIds: [
+                  for (final id in item.photoIds)
+                    if (id != removePhotoId) id,
+                  ?addPhotoId,
+                ],
+              )
+            : item,
+    ];
   }
 }

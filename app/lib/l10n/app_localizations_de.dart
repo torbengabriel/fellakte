@@ -88,7 +88,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deletePetMessage =>
-      'Impfpass und Medikamentenplan werden auch gelöscht. Das lässt sich nicht rückgängig machen.';
+      'Impfpass, Medikamentenplan und Termine werden auch gelöscht. Das lässt sich nicht rückgängig machen.';
 
   @override
   String ageYears(int count) {
@@ -521,4 +521,89 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get photoFailed =>
       'Das hat mit dem Foto nicht geklappt. Bitte versuch es noch einmal.';
+
+  @override
+  String get appointments => 'Termine';
+
+  @override
+  String get vetAppointments => 'Arzttermine';
+
+  @override
+  String get addAppointment => 'Termin hinzufügen';
+
+  @override
+  String get editAppointment => 'Termin bearbeiten';
+
+  @override
+  String get noAppointments => 'Keine Termine eingetragen.';
+
+  @override
+  String get noUpcomingAppointments => 'Keine Termine geplant.';
+
+  @override
+  String get noAppointmentsOnDay => 'Keine Termine an diesem Tag.';
+
+  @override
+  String get addPetFirst =>
+      'Leg zuerst ein Tier an, dann kannst du Termine eintragen.';
+
+  @override
+  String get upcoming => 'Bevorstehend';
+
+  @override
+  String get past => 'Vergangen';
+
+  @override
+  String get hasAppointments => 'mit Termin';
+
+  @override
+  String get previousMonth => 'Voriger Monat';
+
+  @override
+  String get nextMonth => 'Nächster Monat';
+
+  @override
+  String get pet => 'Tier';
+
+  @override
+  String get petRequired => 'Bitte wähl ein Tier.';
+
+  @override
+  String get reason => 'Grund';
+
+  @override
+  String get reasonRequired => 'Bitte gib an, worum es geht.';
+
+  @override
+  String get date => 'Datum';
+
+  @override
+  String get time => 'Uhrzeit';
+
+  @override
+  String get notes => 'Notizen';
+
+  @override
+  String get photos => 'Bilder';
+
+  @override
+  String get addPhoto => 'Bild hinzufügen';
+
+  @override
+  String get showPhoto => 'Bild ansehen';
+
+  @override
+  String photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Bilder',
+      one: '1 Bild',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deleteAppointmentMessage =>
+      'Notizen und Bilder werden auch gelöscht. Das lässt sich nicht rückgängig machen.';
 }

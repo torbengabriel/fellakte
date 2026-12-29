@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Fellakte.Api.Appointments;
 using Fellakte.Api.ErrorHandling;
 using Fellakte.Api.Json;
 using Fellakte.Api.Medications;
@@ -8,6 +9,7 @@ using Fellakte.Api.Reminders;
 using Fellakte.Api.Time;
 using Fellakte.Api.Vaccinations;
 using Fellakte.Api.Weather;
+using Fellakte.Application.Appointments;
 using Fellakte.Application.Medications;
 using Fellakte.Application.Pets;
 using Fellakte.Application.Reminders;
@@ -35,6 +37,8 @@ var timeZone = TimeZoneInfo.FindSystemTimeZoneById(builder.Configuration["TimeZo
 builder.Services.AddSingleton<TimeProvider>(new ZonedTimeProvider(timeZone));
 builder.Services.AddScoped<IPetService, PetService>();
 builder.Services.AddScoped<IPetPhotoService, PetPhotoService>();
+builder.Services.AddScoped<IAppointmentService, AppointmentService>();
+builder.Services.AddScoped<IAppointmentPhotoService, AppointmentPhotoService>();
 builder.Services.AddScoped<IVaccinationService, VaccinationService>();
 builder.Services.AddScoped<IMedicationService, MedicationService>();
 builder.Services.AddScoped<IMedicationIntakeService, MedicationIntakeService>();
@@ -65,6 +69,8 @@ if (app.Environment.IsDevelopment())
 app.MapHealthChecks("/health");
 app.MapPetEndpoints();
 app.MapPetPhotoEndpoints();
+app.MapAppointmentEndpoints();
+app.MapAppointmentPhotoEndpoints();
 app.MapVaccinationEndpoints();
 app.MapMedicationEndpoints();
 app.MapMedicationIntakeEndpoints();

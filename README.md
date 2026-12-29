@@ -60,6 +60,9 @@ so pass the address of your computer: `flutter run --dart-define=API_URL=http://
 The vaccination record and the medication plan of a pet work the same way under
 `/api/pets/{petId}/vaccinations` and `/api/pets/{petId}/medications`.
 
+Appointments at the vet work the same way under `/api/pets/{petId}/appointments`, and
+`GET /api/appointments` lists those of all pets. `POST` pictures to `/{id}/photos`, up to 10 for each.
+
 To set the photo of a pet, `PUT` a JPEG, PNG or WebP picture of up to 5 MB to `/api/pets/{id}/photo`.
 It can then be loaded from `/api/pets/{id}/photo/{photoId}`.
 
@@ -86,6 +89,8 @@ curl http://localhost:8080/api/pets \
 
 **Vaccinations:** `vaccine` and `vaccinatedOn` are required, `validUntil`, `veterinarian` and
 `batchNumber` are optional.
+
+**Appointments:** `reason` and `date` are required, `time`, `veterinarian` and `notes` are optional.
 
 **Medications:** everything is required except `times` and `endsOn`. For example, a quarter tablet
 every four days at 8 am:
@@ -149,6 +154,7 @@ database (`fellakte_tests`), which is separate from your own data and recreated 
 - [x] App: reminders, mark doses as given
 - [x] App: weather
 - [x] Photos of pets
+- [x] Appointments at the vet with notes and pictures
 
 ## Credits
 

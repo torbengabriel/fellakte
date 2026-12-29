@@ -238,7 +238,7 @@ abstract class AppLocalizations {
   /// No description provided for @deletePetMessage.
   ///
   /// In de, this message translates to:
-  /// **'Impfpass und Medikamentenplan werden auch gelöscht. Das lässt sich nicht rückgängig machen.'**
+  /// **'Impfpass, Medikamentenplan und Termine werden auch gelöscht. Das lässt sich nicht rückgängig machen.'**
   String get deletePetMessage;
 
   /// No description provided for @ageYears.
@@ -930,6 +930,156 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Das hat mit dem Foto nicht geklappt. Bitte versuch es noch einmal.'**
   String get photoFailed;
+
+  /// No description provided for @appointments.
+  ///
+  /// In de, this message translates to:
+  /// **'Termine'**
+  String get appointments;
+
+  /// No description provided for @vetAppointments.
+  ///
+  /// In de, this message translates to:
+  /// **'Arzttermine'**
+  String get vetAppointments;
+
+  /// No description provided for @addAppointment.
+  ///
+  /// In de, this message translates to:
+  /// **'Termin hinzufügen'**
+  String get addAppointment;
+
+  /// No description provided for @editAppointment.
+  ///
+  /// In de, this message translates to:
+  /// **'Termin bearbeiten'**
+  String get editAppointment;
+
+  /// No description provided for @noAppointments.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Termine eingetragen.'**
+  String get noAppointments;
+
+  /// No description provided for @noUpcomingAppointments.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Termine geplant.'**
+  String get noUpcomingAppointments;
+
+  /// No description provided for @noAppointmentsOnDay.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Termine an diesem Tag.'**
+  String get noAppointmentsOnDay;
+
+  /// No description provided for @addPetFirst.
+  ///
+  /// In de, this message translates to:
+  /// **'Leg zuerst ein Tier an, dann kannst du Termine eintragen.'**
+  String get addPetFirst;
+
+  /// No description provided for @upcoming.
+  ///
+  /// In de, this message translates to:
+  /// **'Bevorstehend'**
+  String get upcoming;
+
+  /// No description provided for @past.
+  ///
+  /// In de, this message translates to:
+  /// **'Vergangen'**
+  String get past;
+
+  /// No description provided for @hasAppointments.
+  ///
+  /// In de, this message translates to:
+  /// **'mit Termin'**
+  String get hasAppointments;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In de, this message translates to:
+  /// **'Voriger Monat'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Monat'**
+  String get nextMonth;
+
+  /// No description provided for @pet.
+  ///
+  /// In de, this message translates to:
+  /// **'Tier'**
+  String get pet;
+
+  /// No description provided for @petRequired.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte wähl ein Tier.'**
+  String get petRequired;
+
+  /// No description provided for @reason.
+  ///
+  /// In de, this message translates to:
+  /// **'Grund'**
+  String get reason;
+
+  /// No description provided for @reasonRequired.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte gib an, worum es geht.'**
+  String get reasonRequired;
+
+  /// No description provided for @date.
+  ///
+  /// In de, this message translates to:
+  /// **'Datum'**
+  String get date;
+
+  /// No description provided for @time.
+  ///
+  /// In de, this message translates to:
+  /// **'Uhrzeit'**
+  String get time;
+
+  /// No description provided for @notes.
+  ///
+  /// In de, this message translates to:
+  /// **'Notizen'**
+  String get notes;
+
+  /// No description provided for @photos.
+  ///
+  /// In de, this message translates to:
+  /// **'Bilder'**
+  String get photos;
+
+  /// No description provided for @addPhoto.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild hinzufügen'**
+  String get addPhoto;
+
+  /// No description provided for @showPhoto.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild ansehen'**
+  String get showPhoto;
+
+  /// No description provided for @photoCount.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, one{1 Bild} other{{count} Bilder}}'**
+  String photoCount(int count);
+
+  /// No description provided for @deleteAppointmentMessage.
+  ///
+  /// In de, this message translates to:
+  /// **'Notizen und Bilder werden auch gelöscht. Das lässt sich nicht rückgängig machen.'**
+  String get deleteAppointmentMessage;
 }
 
 class _AppLocalizationsDelegate

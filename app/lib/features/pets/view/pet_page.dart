@@ -5,6 +5,8 @@ import '../../../core/app_theme.dart';
 import '../../../core/calendar.dart';
 import '../../../core/page_width.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../appointments/data/appointments_provider.dart';
+import '../../appointments/view/appointments_section.dart';
 import '../../medications/data/medications_controller.dart';
 import '../../medications/view/medications_section.dart';
 import '../../vaccinations/data/vaccinations_controller.dart';
@@ -54,6 +56,7 @@ class PetPage extends ConsumerWidget {
               ref.invalidate(petsProvider);
               ref.invalidate(vaccinationsProvider(id));
               ref.invalidate(medicationsProvider(id));
+              ref.invalidate(appointmentsProvider);
             },
             child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
@@ -64,6 +67,8 @@ class PetPage extends ConsumerWidget {
                 MedicationsSection(petId: id),
                 const SizedBox(height: 24),
                 VaccinationsSection(petId: id),
+                const SizedBox(height: 24),
+                AppointmentsSection(petId: id),
               ],
             ),
           ),

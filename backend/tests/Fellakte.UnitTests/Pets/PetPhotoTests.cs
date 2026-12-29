@@ -47,7 +47,7 @@ public class PetPhotoTests
     [Fact]
     public void Photo_has_a_maximum_size()
     {
-        byte[] largest = [.. Jpeg, .. new byte[PetPhoto.MaxBytes - Jpeg.Length]];
+        byte[] largest = [.. Jpeg, .. new byte[Picture.MaxBytes - Jpeg.Length]];
         _pet.ChangePhoto(largest);
 
         AssertInvalid([.. largest, 0]);
