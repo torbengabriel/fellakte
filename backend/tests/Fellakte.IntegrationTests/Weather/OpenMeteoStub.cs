@@ -4,11 +4,13 @@ using System.Text;
 
 namespace Fellakte.IntegrationTests.Weather;
 
-/// <summary>Stands in for Open-Meteo, so that the tests need no internet. The latitude selects the answer.</summary>
+/// <summary>Stands in for Open-Meteo, so that the tests need no internet. The latitude or name selects the answer.</summary>
 public sealed class OpenMeteoStub : HttpMessageHandler
 {
     public const string BrokenLatitude = "1";
     public const string IncompleteLatitude = "2";
+    public const string UnknownPlace = "Nirgendwo";
+    public const string BrokenPlace = "Kaputt";
 
     public ConcurrentQueue<Uri> Requests { get; } = new();
 
@@ -18,17 +20,29 @@ public sealed class OpenMeteoStub : HttpMessageHandler
         Requests.Enqueue(request.RequestUri!);
 
         var query = request.RequestUri!.Query;
-        if (query.Contains($"latitude={BrokenLatitude}&"))
+        if (query.Contains($"latitude={BrokenLatitude}&") || query.Contains($"name={BrokenPlace}&"))
         {
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.InternalServerError));
         }
 
-        var json = query.Contains($"latitude={IncompleteLatitude}&") ? "{}" : Forecast;
+        var isEmpty = query.Contains($"latitude={IncompleteLatitude}&") || query.Contains($"name={UnknownPlace}&");
+        var isPlaceSearch = request.RequestUri.Host.StartsWith("geocoding-api.");
+        var json = isEmpty ? "{}" : isPlaceSearch ? Places : Forecast;
         return Task.FromResult(new HttpResponseMessage
         {
             Content = new StringContent(json, Encoding.UTF8, "application/json"),
         });
     }
+
+    private const string Places = """
+        {
+          "results": [
+            { "id": 2886242, "name": "Köln", "latitude": 50.93333, "longitude": 6.95, "country_code": "DE",
+              "country": "Deutschland", "admin1": "Nordrhein-Westfalen", "population": 963395 },
+            { "id": 1, "name": "Kölln", "latitude": 53.0, "longitude": 9.0 }
+          ]
+        }
+        """;
 
     // From June 15, 2026, 22:00 UTC. The test clock says 22:30.
     private const string Forecast = """

@@ -9,6 +9,8 @@ import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/async_content.dart';
 import '../../../core/widgets/headings.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../weather/data/weather_repository.dart';
+import '../../weather/view/weather_card.dart';
 import '../data/pets_controller.dart';
 import '../model/pet.dart';
 import 'pet_form_page.dart';
@@ -30,6 +32,7 @@ class PetsPage extends ConsumerWidget {
           child: RefreshIndicator(
             onRefresh: () async {
               ref.invalidate(petsProvider);
+              ref.invalidate(weatherProvider);
               // Errors are shown by the page itself.
               await ref.read(petsProvider.future).then((_) {}, onError: (_) {});
             },
@@ -38,6 +41,7 @@ class PetsPage extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
               children: [
                 const _Header(),
+                const WeatherCard(),
                 const SizedBox(height: 28),
                 PageHeading(l10n.myPets),
                 const SizedBox(height: 16),

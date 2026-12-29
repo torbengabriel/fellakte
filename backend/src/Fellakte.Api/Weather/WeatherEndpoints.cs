@@ -8,7 +8,11 @@ public static class WeatherEndpoints
 {
     public static IEndpointRouteBuilder MapWeatherEndpoints(this IEndpointRouteBuilder routes)
     {
-        routes.MapGet("/api/weather", GetAsync).WithTags("Weather");
+        var group = routes.MapGroup("/api/weather").WithTags("Weather");
+
+        group.MapGet("/", GetAsync);
+        group.MapGet("/places", SearchPlacesAsync);
+
         return routes;
     }
 
@@ -18,4 +22,8 @@ public static class WeatherEndpoints
         var report = await weather.GetReportAsync(Coordinates.Create(latitude, longitude), cancellationToken);
         return TypedResults.Ok(WeatherResponse.From(report));
     }
+
+    private static async Task<Ok<IReadOnlyList<Place>>> SearchPlacesAsync(
+        string? name, IPlaceService places, CancellationToken cancellationToken) =>
+        TypedResults.Ok(await places.SearchAsync(name, cancellationToken));
 }

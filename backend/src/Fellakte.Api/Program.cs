@@ -39,6 +39,7 @@ builder.Services.AddScoped<IMedicationService, MedicationService>();
 builder.Services.AddScoped<IMedicationIntakeService, MedicationIntakeService>();
 builder.Services.AddScoped<IReminderService, ReminderService>();
 builder.Services.AddScoped<IWeatherService, WeatherService>();
+builder.Services.AddScoped<IPlaceService, PlaceService>();
 builder.Services.AddInfrastructure();
 
 if (builder.Environment.IsDevelopment())

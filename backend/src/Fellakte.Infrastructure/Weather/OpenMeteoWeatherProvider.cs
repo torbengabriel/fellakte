@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Net.Http.Json;
 using System.Text.Json;
 using Fellakte.Application.Weather;
 using Fellakte.Domain.Weather;
@@ -12,7 +11,7 @@ internal sealed class OpenMeteoWeatherProvider(HttpClient http) : IWeatherProvid
     /// <summary>The first value is about the past hour, which leaves the current hour and a full day.</summary>
     private const int ForecastHours = 26;
 
-    public async Task<WeatherForecast> GetForecastAsync(
+    public Task<WeatherForecast> GetForecastAsync(
         Coordinates coordinates, CancellationToken cancellationToken)
     {
         var url = string.Create(CultureInfo.InvariantCulture,
@@ -21,19 +20,10 @@ internal sealed class OpenMeteoWeatherProvider(HttpClient http) : IWeatherProvid
             $"&hourly=rain,showers,snowfall,precipitation_probability" +
             $"&forecast_hours={ForecastHours}&timeformat=unixtime");
 
-        try
-        {
-            var response = await http.GetFromJsonAsync<OpenMeteoResponse>(url, cancellationToken)
-                ?? throw new JsonException("The answer is empty.");
-            return new WeatherForecast(ToCurrent(response.Current), ToHours(response.Hourly));
-        }
-        catch (Exception exception) when (
-            exception is HttpRequestException or JsonException
-            // A timeout of the HTTP client, not a caller who gave up.
-            || (exception is OperationCanceledException && !cancellationToken.IsCancellationRequested))
-        {
-            throw new WeatherUnavailableException(exception);
-        }
+        return http.GetAsync<OpenMeteoResponse, WeatherForecast>(
+            url,
+            response => new WeatherForecast(ToCurrent(response.Current), ToHours(response.Hourly)),
+            cancellationToken);
     }
 
     private static CurrentWeather ToCurrent(OpenMeteoCurrent current) =>

@@ -726,6 +726,180 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Heute schon gegeben'**
   String get givenToday;
+
+  /// No description provided for @settings.
+  ///
+  /// In de, this message translates to:
+  /// **'Einstellungen'**
+  String get settings;
+
+  /// No description provided for @about.
+  ///
+  /// In de, this message translates to:
+  /// **'Über Fellakte'**
+  String get about;
+
+  /// No description provided for @licenses.
+  ///
+  /// In de, this message translates to:
+  /// **'Lizenzen'**
+  String get licenses;
+
+  /// No description provided for @weather.
+  ///
+  /// In de, this message translates to:
+  /// **'Wetter'**
+  String get weather;
+
+  /// No description provided for @showWeather.
+  ///
+  /// In de, this message translates to:
+  /// **'Wetter auf der Startseite'**
+  String get showWeather;
+
+  /// No description provided for @showWeatherHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Praktisch für die Gassirunde'**
+  String get showWeatherHint;
+
+  /// No description provided for @place.
+  ///
+  /// In de, this message translates to:
+  /// **'Ort'**
+  String get place;
+
+  /// No description provided for @choosePlace.
+  ///
+  /// In de, this message translates to:
+  /// **'Ort wählen'**
+  String get choosePlace;
+
+  /// No description provided for @placeName.
+  ///
+  /// In de, this message translates to:
+  /// **'Ort oder Postleitzahl'**
+  String get placeName;
+
+  /// No description provided for @search.
+  ///
+  /// In de, this message translates to:
+  /// **'Suchen'**
+  String get search;
+
+  /// No description provided for @noPlaces.
+  ///
+  /// In de, this message translates to:
+  /// **'Keinen Ort mit diesem Namen gefunden.'**
+  String get noPlaces;
+
+  /// No description provided for @weatherPrivacy.
+  ///
+  /// In de, this message translates to:
+  /// **'Der ungefähre Ort wird nur an Open-Meteo gesendet, solange das Wetter eingeschaltet ist.'**
+  String get weatherPrivacy;
+
+  /// No description provided for @weatherSource.
+  ///
+  /// In de, this message translates to:
+  /// **'Wetterdaten: Open-Meteo.com (CC BY 4.0). Ortsnamen: GeoNames.org (CC BY 4.0).'**
+  String get weatherSource;
+
+  /// No description provided for @weatherLoading.
+  ///
+  /// In de, this message translates to:
+  /// **'Wetter wird geladen …'**
+  String get weatherLoading;
+
+  /// No description provided for @weatherUnavailable.
+  ///
+  /// In de, this message translates to:
+  /// **'Wetter gerade nicht verfügbar'**
+  String get weatherUnavailable;
+
+  /// No description provided for @staysDry.
+  ///
+  /// In de, this message translates to:
+  /// **'Bleibt in den nächsten 24 Stunden trocken'**
+  String get staysDry;
+
+  /// No description provided for @weatherClear.
+  ///
+  /// In de, this message translates to:
+  /// **'Klar'**
+  String get weatherClear;
+
+  /// No description provided for @weatherPartlyCloudy.
+  ///
+  /// In de, this message translates to:
+  /// **'Leicht bewölkt'**
+  String get weatherPartlyCloudy;
+
+  /// No description provided for @weatherCloudy.
+  ///
+  /// In de, this message translates to:
+  /// **'Bewölkt'**
+  String get weatherCloudy;
+
+  /// No description provided for @weatherFog.
+  ///
+  /// In de, this message translates to:
+  /// **'Nebel'**
+  String get weatherFog;
+
+  /// No description provided for @weatherDrizzle.
+  ///
+  /// In de, this message translates to:
+  /// **'Nieselregen'**
+  String get weatherDrizzle;
+
+  /// No description provided for @weatherRain.
+  ///
+  /// In de, this message translates to:
+  /// **'Regen'**
+  String get weatherRain;
+
+  /// No description provided for @weatherFreezingRain.
+  ///
+  /// In de, this message translates to:
+  /// **'Gefrierender Regen'**
+  String get weatherFreezingRain;
+
+  /// No description provided for @weatherSnow.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnee'**
+  String get weatherSnow;
+
+  /// No description provided for @weatherThunderstorm.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewitter'**
+  String get weatherThunderstorm;
+
+  /// No description provided for @precipitationUntil.
+  ///
+  /// In de, this message translates to:
+  /// **'{kind} bis {end} Uhr'**
+  String precipitationUntil(String kind, String end);
+
+  /// No description provided for @precipitationToday.
+  ///
+  /// In de, this message translates to:
+  /// **'{kind} {start}–{end} Uhr'**
+  String precipitationToday(String kind, String start, String end);
+
+  /// No description provided for @precipitationTomorrow.
+  ///
+  /// In de, this message translates to:
+  /// **'{kind} morgen {start}–{end} Uhr'**
+  String precipitationTomorrow(String kind, String start, String end);
+
+  /// No description provided for @precipitationProbability.
+  ///
+  /// In de, this message translates to:
+  /// **'{text} ({percent} %)'**
+  String precipitationProbability(String text, int percent);
 }
 
 class _AppLocalizationsDelegate

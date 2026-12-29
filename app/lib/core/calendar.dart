@@ -5,6 +5,9 @@ final todayProvider = Provider<DateTime Function()>((ref) {
   return () => dateOnly(DateTime.now());
 });
 
+/// The current moment. A provider for the same reason.
+final nowProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
 DateTime dateOnly(DateTime value) =>
     DateTime(value.year, value.month, value.day);
 

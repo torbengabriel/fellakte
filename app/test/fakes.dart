@@ -8,16 +8,23 @@ import 'package:fellakte/features/reminders/data/reminder_repository.dart';
 import 'package:fellakte/features/reminders/model/daily_reminders.dart';
 import 'package:fellakte/features/vaccinations/data/vaccination_repository.dart';
 import 'package:fellakte/features/vaccinations/model/vaccination.dart';
+import 'package:fellakte/features/weather/data/weather_repository.dart';
+import 'package:fellakte/features/weather/data/weather_settings_store.dart';
+import 'package:fellakte/features/weather/model/place.dart';
+import 'package:fellakte/features/weather/model/weather.dart';
+import 'package:fellakte/features/weather/model/weather_settings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The app with everything kept in memory. Today is June 15, 2026.
+/// The app with everything kept in memory. It is June 15, 2026, 12:20.
 class TestApp {
   final pets = FakePetRepository();
   final vaccinations = FakeVaccinationRepository();
   final medications = FakeMedicationRepository();
   final reminders = FakeReminderRepository();
+  final weather = FakeWeatherRepository();
+  final weatherSettings = FakeWeatherSettingsStore();
 
   Future<void> pump(WidgetTester tester) async {
     await tester.binding.setSurfaceSize(const Size(400, 1200));
@@ -30,6 +37,9 @@ class TestApp {
           vaccinationRepositoryProvider.overrideWithValue(vaccinations),
           medicationRepositoryProvider.overrideWithValue(medications),
           reminderRepositoryProvider.overrideWithValue(reminders),
+          weatherRepositoryProvider.overrideWithValue(weather),
+          weatherSettingsStoreProvider.overrideWithValue(weatherSettings),
+          nowProvider.overrideWithValue(() => DateTime(2026, 6, 15, 12, 20)),
           todayProvider.overrideWithValue(() => DateTime(2026, 6, 15)),
         ],
         child: const FellakteApp(),
@@ -195,4 +205,46 @@ class FakeReminderRepository with _Connection implements ReminderRepository {
             : item,
     ];
   }
+}
+
+class FakeWeatherRepository with _Connection implements WeatherRepository {
+  static const cologne = Place(
+    name: 'Köln',
+    region: 'Nordrhein-Westfalen',
+    country: 'Deutschland',
+    latitude: 50.93,
+    longitude: 6.95,
+  );
+
+  Weather weather = const Weather(
+    temperature: 14.3,
+    condition: WeatherCondition.cloudy,
+    isDay: true,
+  );
+
+  /// The places the weather was loaded for.
+  final requests = <Place>[];
+
+  @override
+  Future<Weather> weatherAt(Place place) async {
+    requests.add(place);
+    checkConnection();
+    return weather;
+  }
+
+  @override
+  Future<List<Place>> searchPlaces(String name) async {
+    checkConnection();
+    return [if (name == 'Köln') cologne];
+  }
+}
+
+class FakeWeatherSettingsStore implements WeatherSettingsStore {
+  WeatherSettings settings = const WeatherSettings();
+
+  @override
+  Future<WeatherSettings> load() async => settings;
+
+  @override
+  Future<void> save(WeatherSettings settings) async => this.settings = settings;
 }
