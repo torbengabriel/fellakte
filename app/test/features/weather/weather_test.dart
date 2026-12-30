@@ -81,6 +81,9 @@ void main() {
     );
     app.weather.weather = Weather(
       temperature: 8.6,
+      apparentTemperature: 7,
+      windSpeed: 10,
+      windDirection: 0,
       condition: WeatherCondition.partlyCloudy,
       isDay: true,
       precipitation: [

@@ -17,7 +17,7 @@ String toIsoDate(DateTime value) =>
     '${value.month.toString().padLeft(2, '0')}-'
     '${value.day.toString().padLeft(2, '0')}';
 
-/// Reads an optional day from an answer of the API.
+/// Reads an optional day or moment from an answer of the API.
 DateTime? parseDate(Object? value) =>
     value == null ? null : DateTime.parse(value as String);
 

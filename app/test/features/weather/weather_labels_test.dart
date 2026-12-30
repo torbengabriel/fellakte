@@ -53,4 +53,11 @@ void main() {
       'Schnee morgen 00:00–06:00 Uhr',
     );
   });
+
+  test('names the wind by where it comes from', () {
+    expect(l10n.windDirectionLabel(0), 'N');
+    expect(l10n.windDirectionLabel(100), 'O');
+    expect(l10n.windDirectionLabel(225), 'SW');
+    expect(l10n.windDirectionLabel(350), 'N');
+  });
 }

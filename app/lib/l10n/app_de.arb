@@ -336,5 +336,57 @@
       }
     }
   },
-  "deleteAppointmentMessage": "Notizen und Bilder werden auch gelöscht. Das lässt sich nicht rückgängig machen."
+  "deleteAppointmentMessage": "Notizen und Bilder werden auch gelöscht. Das lässt sich nicht rückgängig machen.",
+  "weatherTheme": "Design",
+  "chooseTheme": "Design wählen",
+  "examplePlace": "Beispielstadt",
+  "now": "Jetzt",
+  "hourLabel": "{hour} Uhr",
+  "@hourLabel": {
+    "placeholders": {
+      "hour": {
+        "type": "int"
+      }
+    }
+  },
+  "windSpeed": "{speed} km/h",
+  "@windSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "int"
+      }
+    }
+  },
+  "windDirections": "N,NO,O,SO,S,SW,W,NW",
+  "feelsLike": "Gefühlt {temperature}°",
+  "@feelsLike": {
+    "placeholders": {
+      "temperature": {
+        "type": "int"
+      }
+    }
+  },
+  "temperatureRange": "Höchstens {max}°, mindestens {min}°",
+  "@temperatureRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "themeStandard": "Standard",
+  "themeStandardHint": "Schlicht, wie der Rest der App",
+  "themePanorama": "Panorama",
+  "themePanoramaHint": "Stimmungsbild mit Regen, Wind und Sonne",
+  "themeTimeline": "Tagesverlauf",
+  "themeTimelineHint": "Temperatur und Wetter der nächsten Stunden",
+  "themeCompact": "Kompakt",
+  "themeCompactHint": "Alle Werte und die nächsten Tage",
+  "themeMinimal": "Minimal",
+  "themeMinimalHint": "Aufgeräumt und dezent",
+  "themeAnimated": "Animation",
+  "themeAnimatedHint": "Bewegtes Wetter als Illustration"
 }

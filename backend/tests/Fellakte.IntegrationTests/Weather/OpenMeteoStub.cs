@@ -44,19 +44,35 @@ public sealed class OpenMeteoStub : HttpMessageHandler
         }
         """;
 
-    // From June 15, 2026, 22:00 UTC. The test clock says 22:30.
+    // From June 15, 2026, 22:00 UTC, which is midnight in Berlin. The test clock says 22:30 UTC.
     private const string Forecast = """
         {
           "latitude": 50.94,
           "longitude": 6.96,
-          "utc_offset_seconds": 0,
-          "current": { "time": 1781562600, "interval": 900, "temperature_2m": 14.3, "weather_code": 3, "is_day": 0 },
+          "utc_offset_seconds": 7200,
+          "current": {
+            "time": 1781562600, "interval": 900, "temperature_2m": 14.3, "apparent_temperature": 12.8,
+            "weather_code": 3, "is_day": 0, "wind_speed_10m": 21.4, "wind_direction_10m": 225
+          },
           "hourly": {
             "time": [1781560800, 1781564400, 1781568000, 1781571600, 1781575200],
+            "temperature_2m": [14.4, 14.0, 13.5, 13.1, null],
+            "weather_code": [3, 3, 61, 80, null],
+            "is_day": [0, 0, 0, 0, null],
             "rain": [5.0, 0.0, 0.3, 0.0, 0.0],
             "showers": [0.0, 0.0, 0.0, 1.2, 0.0],
             "snowfall": [0.0, 0.0, 0.0, 0.0, null],
             "precipitation_probability": [90, 5, 45, 70, null]
+          },
+          "daily": {
+            "time": [1781560800, 1781647200],
+            "weather_code": [80, 0],
+            "temperature_2m_max": [19.6, 23.1],
+            "temperature_2m_min": [12.9, 11.0],
+            "precipitation_sum": [6.2, 0.0],
+            "precipitation_probability_max": [100, null],
+            "sunrise": [1781579820, 0],
+            "sunset": [1781639160, 0]
           }
         }
         """;

@@ -51,24 +51,38 @@ public class WeatherServiceTests
         Assert.Equal([new PrecipitationPeriod(PrecipitationKind.Rain, At(13), At(14), null)], periods);
     }
 
+    [Fact]
+    public async Task Only_the_hours_ahead_are_reported()
+    {
+        HourlyWeather[] hours =
+        [
+            .. Enumerable.Range(0, 48).Select(i => new HourlyWeather(At(0).AddHours(i), i, WeatherCondition.Clear, true)),
+        ];
+
+        var report = await GetReportAsync(new WeatherForecast(Current, [], hours, []));
+
+        Assert.Equal(At(14), report.Hours[0].Time);
+        Assert.Equal(24, report.Hours.Count);
+    }
+
+    private static readonly CurrentWeather Current = new(20, 19, WeatherCondition.Clear, true, 10, 90);
+
     private static DateTimeOffset At(int hour) => new(2026, 6, 15, hour, 0, 0, TimeSpan.Zero);
 
     private static HourlyPrecipitation Hour(int hour, double rain = 0, double snow = 0, int? probability = null) =>
         new(At(hour), rain, snow, probability);
 
-    private static async Task<IReadOnlyList<PrecipitationPeriod>> GetPeriodsAsync(params HourlyPrecipitation[] hours)
-    {
-        var service = new WeatherService(new StubProvider(hours), new FixedClock());
-        var report = await service.GetReportAsync(
-            Coordinates.Create(50.94, 6.96), TestContext.Current.CancellationToken);
-        return report.Precipitation;
-    }
+    private static async Task<IReadOnlyList<PrecipitationPeriod>> GetPeriodsAsync(params HourlyPrecipitation[] hours) =>
+        (await GetReportAsync(new WeatherForecast(Current, hours, [], []))).Precipitation;
 
-    private sealed class StubProvider(HourlyPrecipitation[] hours) : IWeatherProvider
+    private static Task<WeatherReport> GetReportAsync(WeatherForecast forecast) =>
+        new WeatherService(new StubProvider(forecast), new FixedClock()).GetReportAsync(
+            Coordinates.Create(50.94, 6.96), TestContext.Current.CancellationToken);
+
+    private sealed class StubProvider(WeatherForecast forecast) : IWeatherProvider
     {
         public Task<WeatherForecast> GetForecastAsync(
-            Coordinates coordinates, CancellationToken cancellationToken) =>
-            Task.FromResult(new WeatherForecast(new CurrentWeather(20, WeatherCondition.Clear, true), hours));
+            Coordinates coordinates, CancellationToken cancellationToken) => Task.FromResult(forecast);
     }
 
     private sealed class FixedClock : TimeProvider

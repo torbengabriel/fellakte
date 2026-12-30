@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import '../../../core/calendar.dart';
 import '../../../l10n/app_localizations.dart';
 import '../model/weather.dart';
+import '../model/weather_theme.dart';
 
 extension WeatherLabels on AppLocalizations {
   String conditionLabel(WeatherCondition condition) => switch (condition) {
@@ -17,6 +18,34 @@ extension WeatherLabels on AppLocalizations {
     WeatherCondition.snow => weatherSnow,
     WeatherCondition.thunderstorm => weatherThunderstorm,
   };
+
+  String themeName(WeatherTheme theme) => switch (theme) {
+    WeatherTheme.standard => themeStandard,
+    WeatherTheme.panorama => themePanorama,
+    WeatherTheme.timeline => themeTimeline,
+    WeatherTheme.compact => themeCompact,
+    WeatherTheme.minimal => themeMinimal,
+    WeatherTheme.animated => themeAnimated,
+  };
+
+  String themeDescription(WeatherTheme theme) => switch (theme) {
+    WeatherTheme.standard => themeStandardHint,
+    WeatherTheme.panorama => themePanoramaHint,
+    WeatherTheme.timeline => themeTimelineHint,
+    WeatherTheme.compact => themeCompactHint,
+    WeatherTheme.minimal => themeMinimalHint,
+    WeatherTheme.animated => themeAnimatedHint,
+  };
+
+  /// For example "SW" for 225 degrees.
+  String windDirectionLabel(double degrees) {
+    final names = windDirections.split(',');
+    return names[(degrees / 360 * names.length).round() % names.length];
+  }
+
+  /// For example "6,2 mm".
+  String precipitationAmount(double millimeters) =>
+      '${NumberFormat('0.#', localeName).format(millimeters)} mm';
 
   /// For example "Regen 15:00–17:00 Uhr (70 %)".
   String precipitationLabel(PrecipitationPeriod period, DateTime now) {
