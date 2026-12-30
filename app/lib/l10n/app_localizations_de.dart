@@ -606,4 +606,75 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get deleteAppointmentMessage =>
       'Notizen und Bilder werden auch gelöscht. Das lässt sich nicht rückgängig machen.';
+
+  @override
+  String get weatherTheme => 'Design';
+
+  @override
+  String get chooseTheme => 'Design wählen';
+
+  @override
+  String get examplePlace => 'Beispielstadt';
+
+  @override
+  String get now => 'Jetzt';
+
+  @override
+  String hourLabel(int hour) {
+    return '$hour Uhr';
+  }
+
+  @override
+  String windSpeed(int speed) {
+    return '$speed km/h';
+  }
+
+  @override
+  String get windDirections => 'N,NO,O,SO,S,SW,W,NW';
+
+  @override
+  String feelsLike(int temperature) {
+    return 'Gefühlt $temperature°';
+  }
+
+  @override
+  String temperatureRange(int max, int min) {
+    return 'Höchstens $max°, mindestens $min°';
+  }
+
+  @override
+  String get themeStandard => 'Standard';
+
+  @override
+  String get themeStandardHint => 'Schlicht, wie der Rest der App';
+
+  @override
+  String get themePanorama => 'Panorama';
+
+  @override
+  String get themePanoramaHint => 'Stimmungsbild mit Regen, Wind und Sonne';
+
+  @override
+  String get themeTimeline => 'Tagesverlauf';
+
+  @override
+  String get themeTimelineHint => 'Temperatur und Wetter der nächsten Stunden';
+
+  @override
+  String get themeCompact => 'Kompakt';
+
+  @override
+  String get themeCompactHint => 'Alle Werte und die nächsten Tage';
+
+  @override
+  String get themeMinimal => 'Minimal';
+
+  @override
+  String get themeMinimalHint => 'Aufgeräumt und dezent';
+
+  @override
+  String get themeAnimated => 'Animation';
+
+  @override
+  String get themeAnimatedHint => 'Bewegtes Wetter als Illustration';
 }

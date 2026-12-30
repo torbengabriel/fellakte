@@ -8,6 +8,8 @@ import '../../../l10n/app_localizations.dart';
 import '../../weather/data/weather_settings_controller.dart';
 import '../../weather/model/weather_settings.dart';
 import '../../weather/view/place_search_page.dart';
+import '../../weather/view/weather_labels.dart';
+import '../../weather/view/weather_theme_page.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
@@ -42,6 +44,13 @@ class SettingsPage extends ConsumerWidget {
                     subtitle: Text(place.name),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => _choosePlace(context, ref),
+                  ),
+                if (weather.isEnabled)
+                  ListTile(
+                    title: Text(l10n.weatherTheme),
+                    subtitle: Text(l10n.themeName(weather.theme)),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => WeatherThemePage.open(context),
                   ),
               ]),
               const SizedBox(height: 12),

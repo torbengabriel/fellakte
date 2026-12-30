@@ -27,6 +27,30 @@ public class WeatherApiTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task Shows_details_for_hours_and_days()
+    {
+        var weather = await (await GetAsync("51.48", "7.22")).ReadJsonAsync();
+
+        Assert.Equal(12.8, (double?)weather["apparentTemperature"]);
+        Assert.Equal(21.4, (double?)weather["windSpeed"]);
+        Assert.Equal(225, (double?)weather["windDirection"]);
+
+        var hours = weather["hours"]!.AsArray();
+        Assert.Equal([14.0, 13.5, 13.1], hours.Select(hour => (double)hour!["temperature"]!));
+        Assert.Equal(new DateTimeOffset(2026, 6, 15, 23, 0, 0, TimeSpan.Zero), (DateTimeOffset?)hours[0]!["time"]);
+        Assert.Equal("rain", (string?)hours[1]!["condition"]);
+
+        var days = weather["days"]!.AsArray();
+        Assert.Equal(["2026-06-16", "2026-06-17"], days.Select(day => (string)day!["date"]!));
+        Assert.Equal(19.6, (double?)days[0]!["maxTemperature"]);
+        Assert.Equal(12.9, (double?)days[0]!["minTemperature"]);
+        Assert.Equal(6.2, (double?)days[0]!["precipitation"]);
+        Assert.Equal(100, (int?)days[0]!["precipitationProbability"]);
+        Assert.Equal(new DateTimeOffset(2026, 6, 16, 3, 17, 0, TimeSpan.Zero), (DateTimeOffset?)days[0]!["sunrise"]);
+        Assert.Null(days[1]!["sunrise"]);
+    }
+
+    [Fact]
     public async Task Forecast_is_cached_per_place()
     {
         await GetAsync("48.137154", "11.576124");

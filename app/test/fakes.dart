@@ -250,6 +250,9 @@ class FakeWeatherRepository with _Connection implements WeatherRepository {
 
   Weather weather = const Weather(
     temperature: 14.3,
+    apparentTemperature: 12.8,
+    windSpeed: 21.4,
+    windDirection: 225,
     condition: WeatherCondition.cloudy,
     isDay: true,
   );

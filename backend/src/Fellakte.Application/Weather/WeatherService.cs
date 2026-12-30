@@ -7,12 +7,18 @@ public sealed class WeatherService(IWeatherProvider provider, TimeProvider clock
     /// <summary>Less than this per hour (mm of rain or cm of snow) counts as dry.</summary>
     private const double MinimumAmount = 0.1;
 
+    private const int HoursAhead = 24;
+
     public async Task<WeatherReport> GetReportAsync(Coordinates coordinates, CancellationToken cancellationToken)
     {
         var forecast = await provider.GetForecastAsync(coordinates, cancellationToken);
         var now = clock.GetUtcNow();
 
-        return new WeatherReport(forecast.Current, FindPeriods(forecast.Hours.Where(hour => hour.End > now)));
+        return new WeatherReport(
+            forecast.Current,
+            FindPeriods(forecast.Precipitation.Where(hour => hour.End > now)),
+            [.. forecast.Hours.Where(hour => hour.Time > now).Take(HoursAhead)],
+            forecast.Days);
     }
 
     /// <summary>Joins consecutive hours of the same kind, e.g. three rainy hours to one period.</summary>

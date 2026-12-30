@@ -1080,6 +1080,132 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Notizen und Bilder werden auch gelöscht. Das lässt sich nicht rückgängig machen.'**
   String get deleteAppointmentMessage;
+
+  /// No description provided for @weatherTheme.
+  ///
+  /// In de, this message translates to:
+  /// **'Design'**
+  String get weatherTheme;
+
+  /// No description provided for @chooseTheme.
+  ///
+  /// In de, this message translates to:
+  /// **'Design wählen'**
+  String get chooseTheme;
+
+  /// No description provided for @examplePlace.
+  ///
+  /// In de, this message translates to:
+  /// **'Beispielstadt'**
+  String get examplePlace;
+
+  /// No description provided for @now.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt'**
+  String get now;
+
+  /// No description provided for @hourLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'{hour} Uhr'**
+  String hourLabel(int hour);
+
+  /// No description provided for @windSpeed.
+  ///
+  /// In de, this message translates to:
+  /// **'{speed} km/h'**
+  String windSpeed(int speed);
+
+  /// No description provided for @windDirections.
+  ///
+  /// In de, this message translates to:
+  /// **'N,NO,O,SO,S,SW,W,NW'**
+  String get windDirections;
+
+  /// No description provided for @feelsLike.
+  ///
+  /// In de, this message translates to:
+  /// **'Gefühlt {temperature}°'**
+  String feelsLike(int temperature);
+
+  /// No description provided for @temperatureRange.
+  ///
+  /// In de, this message translates to:
+  /// **'Höchstens {max}°, mindestens {min}°'**
+  String temperatureRange(int max, int min);
+
+  /// No description provided for @themeStandard.
+  ///
+  /// In de, this message translates to:
+  /// **'Standard'**
+  String get themeStandard;
+
+  /// No description provided for @themeStandardHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Schlicht, wie der Rest der App'**
+  String get themeStandardHint;
+
+  /// No description provided for @themePanorama.
+  ///
+  /// In de, this message translates to:
+  /// **'Panorama'**
+  String get themePanorama;
+
+  /// No description provided for @themePanoramaHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmungsbild mit Regen, Wind und Sonne'**
+  String get themePanoramaHint;
+
+  /// No description provided for @themeTimeline.
+  ///
+  /// In de, this message translates to:
+  /// **'Tagesverlauf'**
+  String get themeTimeline;
+
+  /// No description provided for @themeTimelineHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Temperatur und Wetter der nächsten Stunden'**
+  String get themeTimelineHint;
+
+  /// No description provided for @themeCompact.
+  ///
+  /// In de, this message translates to:
+  /// **'Kompakt'**
+  String get themeCompact;
+
+  /// No description provided for @themeCompactHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Werte und die nächsten Tage'**
+  String get themeCompactHint;
+
+  /// No description provided for @themeMinimal.
+  ///
+  /// In de, this message translates to:
+  /// **'Minimal'**
+  String get themeMinimal;
+
+  /// No description provided for @themeMinimalHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufgeräumt und dezent'**
+  String get themeMinimalHint;
+
+  /// No description provided for @themeAnimated.
+  ///
+  /// In de, this message translates to:
+  /// **'Animation'**
+  String get themeAnimated;
+
+  /// No description provided for @themeAnimatedHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Bewegtes Wetter als Illustration'**
+  String get themeAnimatedHint;
 }
 
 class _AppLocalizationsDelegate

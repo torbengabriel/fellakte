@@ -53,11 +53,15 @@ class _HomePageState extends ConsumerState<HomePage> {
     return Scaffold(
       body: IndexedStack(
         index: _index,
-        children: const [
-          PetsPage(),
-          RemindersPage(),
-          AppointmentsPage(),
-          SettingsPage(),
+        children: [
+          for (final (i, page) in const [
+            PetsPage(),
+            RemindersPage(),
+            AppointmentsPage(),
+            SettingsPage(),
+          ].indexed)
+            // Animations on hidden pages would only use up the battery.
+            TickerMode(enabled: i == _index, child: page),
         ],
       ),
       bottomNavigationBar: DecoratedBox(

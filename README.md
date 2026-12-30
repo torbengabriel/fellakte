@@ -73,8 +73,8 @@ the same vaccine.
 To mark a dose as given, `PUT` to `/api/pets/{petId}/medications/{id}/intakes/2026-06-15?time=08:00`.
 `DELETE` undoes it. Leave out `time` if the plan has no times.
 
-`GET /api/weather?latitude=50.94&longitude=6.96` returns the current weather and when it will rain or
-snow within the next 24 hours, for the next walk. The feature is optional: without this call, no
+`GET /api/weather?latitude=50.94&longitude=6.96` returns the current weather, the next 24 hours, the
+next days, and when it will rain or snow within the next 24 hours, for the next walk. The feature is optional: without this call, no
 location leaves the app. Coordinates are rounded to about one kilometer.
 `GET /api/weather/places?name=Köln` finds the coordinates of a place.
 
@@ -155,6 +155,7 @@ database (`fellakte_tests`), which is separate from your own data and recreated 
 - [x] App: weather
 - [x] Photos of pets
 - [x] Appointments at the vet with notes and pictures
+- [x] Themes for the weather
 
 ## Credits
 
