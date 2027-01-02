@@ -6,9 +6,9 @@ namespace Fellakte.Api.Appointments;
 public sealed record AppointmentRequest(
     string? Reason,
     DateOnly? Date,
-    TimeOnly? Time,
-    string? Veterinarian,
-    string? Notes)
+    TimeOnly? Time = null,
+    string? Veterinarian = null,
+    string? Notes = null)
 {
     public AppointmentDetails ToDetails() => new(Reason, Date, Time, Veterinarian, Notes);
 }

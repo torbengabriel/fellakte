@@ -2,6 +2,10 @@
 
 With `make up`, the API runs at <http://localhost:8080>.
 
+To see all endpoints and try them out, open <http://localhost:8080/swagger>. The page is built from the
+OpenAPI description at <http://localhost:8080/openapi/v1.json>, which is generated from the code. Both are
+only available in development.
+
 ## Endpoints
 
 | Method | Path             | Description   |
@@ -17,9 +21,10 @@ The vaccination record and the medication plan of a pet work the same way under
 
 Appointments at the vet work the same way under `/api/pets/{petId}/appointments`, and
 `GET /api/appointments` lists those of all pets. `POST` pictures to `/{id}/photos`, up to 10 for each.
+`GET` and `DELETE` a single picture at `/{id}/photos/{photoId}`.
 
 To set the photo of a pet, `PUT` a JPEG, PNG or WebP picture of up to 5 MB to `/api/pets/{id}/photo`.
-It can then be loaded from `/api/pets/{id}/photo/{photoId}`.
+It can then be loaded from `/api/pets/{id}/photo/{photoId}`. `DELETE /api/pets/{id}/photo` removes it.
 
 `GET /api/reminders` returns what matters today, for all pets: the doses that are due, and
 vaccinations that have expired or expire within 30 days. A booster replaces older vaccinations with
@@ -33,6 +38,8 @@ next days, and when it will rain or snow within the next 24 hours, for the next 
 optional: without this call, no location leaves the app. Coordinates are rounded to about one
 kilometer.
 `GET /api/weather/places?name=Köln` finds the coordinates of a place.
+
+`GET /health` tells whether the API is running.
 
 ```sh
 curl http://localhost:8080/api/pets \

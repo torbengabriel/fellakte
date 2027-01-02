@@ -5,9 +5,9 @@ namespace Fellakte.Api.Vaccinations;
 public sealed record VaccinationRequest(
     string? Vaccine,
     DateOnly? VaccinatedOn,
-    DateOnly? ValidUntil,
-    string? Veterinarian,
-    string? BatchNumber)
+    DateOnly? ValidUntil = null,
+    string? Veterinarian = null,
+    string? BatchNumber = null)
 {
     public VaccinationDetails ToDetails() =>
         new(Vaccine, VaccinatedOn, ValidUntil, Veterinarian, BatchNumber);

@@ -8,9 +8,9 @@ public sealed record MedicationRequest(
     decimal? DoseAmount,
     DoseUnit? DoseUnit,
     int? IntervalDays,
-    IReadOnlyList<TimeOnly>? Times,
     DateOnly? StartsOn,
-    DateOnly? EndsOn)
+    IReadOnlyList<TimeOnly>? Times = null,
+    DateOnly? EndsOn = null)
 {
     public MedicationDetails ToDetails() =>
         new(Name, Form.GetValueOrDefault(), DoseAmount, DoseUnit.GetValueOrDefault(), IntervalDays, Times,
