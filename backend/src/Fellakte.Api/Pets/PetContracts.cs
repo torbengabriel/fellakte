@@ -5,9 +5,9 @@ namespace Fellakte.Api.Pets;
 public sealed record PetRequest(
     string? Name,
     Species? Species,
-    string? Breed,
-    DateOnly? DateOfBirth,
-    string? ChipNumber)
+    string? Breed = null,
+    DateOnly? DateOfBirth = null,
+    string? ChipNumber = null)
 {
     public PetDetails ToDetails() =>
         new(Name, Species.GetValueOrDefault(), Breed, DateOfBirth, ChipNumber);

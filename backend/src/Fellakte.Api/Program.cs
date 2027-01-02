@@ -19,6 +19,7 @@ using Fellakte.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddOpenApi(options => options.AddSchemaTransformer<HourMinuteSchemaTransformer>());
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ValidationExceptionHandler>();
 builder.Services.AddExceptionHandler<WeatherUnavailableExceptionHandler>();
@@ -64,6 +65,10 @@ app.UseStatusCodePages();
 if (app.Environment.IsDevelopment())
 {
     app.UseCors();
+
+    // The description of the API at /openapi/v1.json, and a page to try it out at /swagger.
+    app.MapOpenApi();
+    app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Fellakte"));
 }
 
 app.MapHealthChecks("/health");
